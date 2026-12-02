@@ -42,22 +42,7 @@ let package = Package(
             url: "https://github.com/rule-codes/property",
             branch: "main"
         ),
-        .package(
-            url: "https://github.com/rule-codes/successor",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/predecessor",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/advancement",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/retreat",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/addition", branch: "main"),
         .package(
             url: "https://github.com/rule-codes/subtraction",
             branch: "main"
@@ -68,15 +53,15 @@ let package = Package(
             name: "Ordinal",
             dependencies: [
                 .product(name: "Magnitude", package: "magnitude"),
-                .product(name: "Advancement", package: "advancement"),
+                .product(name: "Advancement", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Subtraction", package: "subtraction"),
-                .product(name: "Predecessor", package: "predecessor"),
+                .product(name: "Predecessor", package: "subtraction"),
                 .product(name: "Property", package: "property"),
-                .product(name: "Retreat", package: "retreat"),
-                .product(name: "Successor", package: "successor"),
+                .product(name: "Retreat", package: "subtraction"),
+                .product(name: "Successor", package: "addition"),
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/Ordinal"
