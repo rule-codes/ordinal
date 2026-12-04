@@ -17,7 +17,7 @@ public func + <Pointee: ~Copyable>(
     lhs: UnsafePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
 ) -> UnsafePointer<Pointee> {
-    guard let offset = try? rhs.difference.intValue() else {
+    guard let offset = Int(exactly: rhs.difference) else {
         preconditionFailure("Pointer offset is not representable as Int")
     }
     return unsafe lhs.advanced(by: offset)
@@ -36,7 +36,7 @@ public func - <Pointee: ~Copyable>(
     lhs: UnsafePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
 ) -> UnsafePointer<Pointee> {
-    guard let offset = try? (-rhs.difference).intValue() else {
+    guard let offset = Int(exactly: -rhs.difference) else {
         preconditionFailure("Pointer offset is not representable as Int")
     }
     return unsafe lhs.advanced(by: offset)
