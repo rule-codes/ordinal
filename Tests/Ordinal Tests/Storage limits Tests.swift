@@ -31,20 +31,26 @@ extension `Storage limits Tests` {
                 case "buffer":
                     let buffer = unsafe UnsafeBufferPointer(start: UnsafePointer(source), count: count)
                     precondition(buffer.count >= 0)
+
                 case "mutable-buffer":
                     let buffer = unsafe UnsafeMutableBufferPointer(start: source, count: count)
                     precondition(buffer.count >= 0)
+
                 case "span":
                     let span = unsafe Span(_unsafeStart: UnsafePointer(source), count: count)
                     precondition(span.count >= 0)
+
                 case "mutable-span":
                     let span = unsafe MutableSpan(_unsafeStart: source, count: count)
                     precondition(span.count >= 0)
+
                 case "move-initialize":
                     unsafe target.move.initialize(from: source, count: count)
+
                 case "move-update":
                     unsafe target.initialize(to: 20)
                     unsafe target.move.update(from: source, count: count)
+
                 default:
                     preconditionFailure("Unknown operation")
                 }
@@ -70,12 +76,15 @@ extension `Storage limits Tests` {
                 switch operation {
                 case "array":
                     precondition([10, 20][position] == 10)
+
                 case "contiguous":
                     var values = ContiguousArray([10, 20])
                     values[position] = 30
+
                 case "inline":
                     var values: InlineArray<2, Int> = [10, 20]
                     values[position] = 30
+
                 default:
                     var values = [10, 20]
                     values.withUnsafeMutableBufferPointer { buffer in
@@ -83,10 +92,13 @@ extension `Storage limits Tests` {
                         switch operation {
                         case "buffer":
                             precondition(UnsafeBufferPointer(buffer)[index] == 10)
+
                         case "mutable-buffer-get":
                             precondition(unsafe buffer[index] == 10)
+
                         case "mutable-buffer-set":
                             unsafe buffer[index] = 30
+
                         case "output-first", "output-second":
                             var output = unsafe OutputSpan(buffer: buffer, initializedCount: 2)
                             if operation == "output-first" {
@@ -95,6 +107,7 @@ extension `Storage limits Tests` {
                                 output.swapAt(Ordinal.zero, position)
                             }
                             _ = unsafe output.finalize(for: buffer)
+
                         default:
                             preconditionFailure("Unknown operation")
                         }

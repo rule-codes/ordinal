@@ -5,8 +5,6 @@ import Ordinal
 import Tagged
 import Testing
 
-import struct Tagged.Tagged
-
 private enum Element {}
 
 private typealias Position = Tagged<Element, Ordinal>

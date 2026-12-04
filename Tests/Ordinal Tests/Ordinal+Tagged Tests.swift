@@ -3,8 +3,6 @@ import Ordinal
 import Tagged
 import Testing
 
-@testable import Ordinal
-
 private enum SlotPosition {}
 private enum LanePosition {}
 

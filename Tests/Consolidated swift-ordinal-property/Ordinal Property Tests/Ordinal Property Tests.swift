@@ -4,9 +4,6 @@ import Ordinal
 import Property
 import Testing
 
-import struct Cardinal.Cardinal
-import struct Ordinal.Ordinal
-
 private struct Position: Ordinal.`Protocol`, Comparable {
     typealias Domain = Never
     typealias Count = Cardinal
