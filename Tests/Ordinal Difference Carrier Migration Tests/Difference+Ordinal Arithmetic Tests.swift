@@ -27,14 +27,14 @@ enum `Difference Tests` {}
 
 extension `Difference Tests` {
     @Suite
-    struct CarrierTests {
+    struct Carrier {
         @Suite struct Unit {}
         @Suite struct `Edge Case` {}
         @Suite struct Integration {}
     }
 }
 
-extension `Difference Tests`.CarrierTests.Unit {
+extension `Difference Tests`.Carrier.Unit {
 
     @Test
     func `vector exposes its carrier value`() {
@@ -108,7 +108,7 @@ extension `Difference Tests`.CarrierTests.Unit {
     }
 }
 
-extension `Difference Tests`.CarrierTests.`Edge Case` {
+extension `Difference Tests`.Carrier.`Edge Case` {
 
     @Test
     func `negative advance underflows`() {
@@ -153,7 +153,7 @@ extension `Difference Tests`.CarrierTests.`Edge Case` {
     }
 }
 
-extension `Difference Tests`.CarrierTests.Integration {
+extension `Difference Tests`.Carrier.Integration {
 
     @Test
     func `collection indexing accepts vector carriers`() {
