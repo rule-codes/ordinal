@@ -1,5 +1,8 @@
 public import Advancement
 public import Cardinal
+public import Predecessor
+public import Retreat
+public import Successor
 
 public struct Ordinal {
 
@@ -74,6 +77,15 @@ extension Ordinal {
 
 extension Ordinal {
     public typealias Advance = Advancement::Advancement
+
+    @available(*, deprecated, renamed: "Predecessor")
+    public typealias Predecessor = Predecessor::Predecessor
+
+    @available(*, deprecated, renamed: "Retreat")
+    public typealias Retreat = Retreat::Retreat
+
+    @available(*, deprecated, renamed: "Successor")
+    public typealias Successor = Successor::Successor
 }
 
 #if SYNCHRONIZATION_AVAILABLE
