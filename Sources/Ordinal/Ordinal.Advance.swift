@@ -1,22 +1,22 @@
-public import Advancement
+public import Addition
 public import Cardinal
 public import Property
 
 extension Ordinal.`Protocol` {
 
     @inlinable
-    public var advance: Property<Advancement, Self> {
+    public var advance: Property<Addition.Advancement, Self> {
         Property(self)
     }
 }
 
-extension Property where Tag == Advancement, Base: Ordinal.`Protocol` {
+extension Property where Tag == Addition.Advancement, Base: Ordinal.`Protocol` {
 
     @inlinable
     public func saturating(by count: Base.Count) -> Base {
         Base(
             Ordinal(
-                Advancement.saturating(
+                Addition.Advancement.saturating(
                     base.ordinal.rawValue,
                     by: count.cardinal.rawValue
                 )
@@ -29,7 +29,7 @@ extension Property where Tag == Advancement, Base: Ordinal.`Protocol` {
         do {
             return Base(
                 Ordinal(
-                    try Advancement.exact(
+                    try Addition.Advancement.exact(
                         base.ordinal.rawValue,
                         by: count.cardinal.rawValue
                     )
@@ -45,7 +45,7 @@ extension Property where Tag == Advancement, Base: Ordinal.`Protocol` {
         by count: Base.Count,
         to bound: Base
     ) -> Base {
-        let result = Advancement.reporting(
+        let result = Addition.Advancement.reporting(
             base.ordinal.rawValue,
             by: count.cardinal.rawValue
         )

@@ -50,15 +50,12 @@ let package = Package(
             name: "Ordinal",
             dependencies: [
                 .product(name: "Magnitude", package: "magnitude"),
-                .product(name: "Advancement", package: "addition"),
+                .product(name: "Addition", package: "addition"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Carrier", package: "carrier"),
                 .product(name: "Difference", package: "difference"),
                 .product(name: "Subtraction", package: "subtraction"),
-                .product(name: "Predecessor", package: "subtraction"),
                 .product(name: "Property", package: "property"),
-                .product(name: "Retreat", package: "subtraction"),
-                .product(name: "Successor", package: "addition"),
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Sources/Ordinal"

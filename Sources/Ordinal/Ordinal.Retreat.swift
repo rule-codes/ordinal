@@ -1,22 +1,22 @@
 public import Cardinal
 public import Property
-public import Retreat
+public import Subtraction
 
 extension Ordinal.`Protocol` {
 
     @inlinable
-    public var retreat: Property<Retreat, Self> {
+    public var retreat: Property<Subtraction.Retreat, Self> {
         Property(self)
     }
 }
 
-extension Property where Tag == Retreat, Base: Ordinal.`Protocol` {
+extension Property where Tag == Subtraction.Retreat, Base: Ordinal.`Protocol` {
 
     @inlinable
     public func saturating(by count: Base.Count) -> Base {
         Base(
             Ordinal(
-                Retreat.saturating(
+                Subtraction.Retreat.saturating(
                     base.ordinal.rawValue,
                     by: count.cardinal.rawValue
                 )
@@ -29,7 +29,7 @@ extension Property where Tag == Retreat, Base: Ordinal.`Protocol` {
         do {
             return Base(
                 Ordinal(
-                    try Retreat.exact(
+                    try Subtraction.Retreat.exact(
                         base.ordinal.rawValue,
                         by: count.cardinal.rawValue
                     )
@@ -50,7 +50,7 @@ extension Property where Tag == Retreat, Base: Ordinal.`Protocol` {
             return bound
         }
 
-        let result = Retreat.reporting(
+        let result = Subtraction.Retreat.reporting(
             base.ordinal.rawValue,
             by: count.cardinal.rawValue
         )

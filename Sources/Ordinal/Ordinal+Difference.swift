@@ -1,9 +1,8 @@
-public import Advancement
+public import Addition
 public import Cardinal
 public import Carrier
 public import Difference
 public import Magnitude
-public import Retreat
 public import Subtraction
 public import Tagged
 
@@ -41,7 +40,7 @@ where
         do {
             return O(
                 Ordinal(
-                    try Retreat.exact(
+                    try Subtraction.Retreat.exact(
                         lhs.ordinal.rawValue,
                         by: rhs.difference.magnitude.value.rawValue
                     )
@@ -57,7 +56,7 @@ where
     do {
         return O(
             Ordinal(
-                try Advancement.exact(
+                try Addition.Advancement.exact(
                     lhs.ordinal.rawValue,
                     by: rhs.difference.magnitude.value.rawValue
                 )

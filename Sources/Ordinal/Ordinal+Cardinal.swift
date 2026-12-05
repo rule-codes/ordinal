@@ -1,4 +1,4 @@
-public import Advancement
+public import Addition
 public import Cardinal
 public import Carrier
 
@@ -80,7 +80,7 @@ public func + <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
     lhs: O,
     rhs: C
 ) -> O where O.Domain == C.Domain {
-    let result = Advancement.reporting(
+    let result = Addition.Advancement.reporting(
         lhs.ordinal.rawValue,
         by: rhs.cardinal.rawValue
     )

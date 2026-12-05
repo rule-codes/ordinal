@@ -16,7 +16,7 @@ private func position(_ value: UInt) -> Position {
 }
 
 private func offset(_ value: Int) -> Offset {
-    Offset(_unchecked: Difference(value))
+    Offset(_unchecked: Difference(exactly: value))
 }
 
 private func count(_ value: UInt) -> Count {

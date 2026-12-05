@@ -1,4 +1,4 @@
-public import Advancement
+public import Addition
 public import Cardinal
 public import Carrier
 public import Difference
@@ -64,7 +64,7 @@ extension Ordinal.`Protocol` {
 
     @inlinable
     public static func + (lhs: Self, rhs: Count) -> Self {
-        let result = Advancement.reporting(
+        let result = Addition.Advancement.reporting(
             lhs.ordinal.rawValue,
             by: rhs.cardinal.rawValue
         )

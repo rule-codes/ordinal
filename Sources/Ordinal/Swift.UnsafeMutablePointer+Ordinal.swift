@@ -71,7 +71,7 @@ public func - <Pointee: ~Copyable>(
     rhs: UnsafeMutablePointer<Pointee>
 ) -> Tagged<Pointee, Ordinal>.Offset {
     Tagged<Pointee, Ordinal>.Offset(
-        _unchecked: Difference(unsafe rhs.distance(to: lhs))
+        _unchecked: Difference(exactly: unsafe rhs.distance(to: lhs))
     )
 }
 
