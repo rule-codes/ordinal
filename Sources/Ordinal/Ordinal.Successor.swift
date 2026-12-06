@@ -1,5 +1,5 @@
-public import Property
 public import Addition
+public import Property
 
 extension Ordinal.`Protocol` {
     @inlinable

@@ -3,6 +3,6 @@
 @_exported public import Carrier
 @_exported public import Difference
 @_exported public import Magnitude
-@_exported public import Subtraction
 @_exported public import Property
+@_exported public import Subtraction
 @_exported public import Tagged
