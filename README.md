@@ -1,6 +1,6 @@
 # ordinal
 
-Use this package when you need a zero-based position that can't be negative and must not be mixed up with a count or an offset. Start from `Ordinal`, wrap it in a `Tagged` type to keep positions in different domains apart, or conform your own type to `Ordinal.Protocol`. For a count rather than a position, use `Cardinal` from swift-cardinal.
+Use this package when you need a zero-based position that can't be negative and must not be mixed up with a count or an offset. Start from `Ordinal`, wrap it in a `Tagged` type to keep positions in different domains apart, or conform your own type to `Ordinal.Protocol`. For a count rather than a position, use `Cardinal` from cardinal.
 
 ## Laws
 
