@@ -7,6 +7,7 @@ Class: atom.
 ## Products
 
 - `Ordinal` (library)
+- `Ordinal Test Support` (library)
 
 ## Platforms
 
@@ -34,3 +35,16 @@ Class: atom.
 - `Tagged.Domain` (typealias)
 - `Tagged.Offset` (typealias)
 - `UnsafeMutablePointer.Move` (enum)
+
+## Laws
+
+- `Ordinal.Laws.addition(throwsOutsideTheRangeWhenAdding:to:)`
+- `Ordinal.Laws.advance(_:by:stopsAt:)`
+- `Ordinal.Laws.advance(_:byThrowingOrStoppingAtTheLargestPosition:)`
+- `Ordinal.Laws.atomic(_:advancesWithin:)`
+- `Ordinal.Laws.distance(from:forwardThrowsOnlyWhenBehind:)`
+- `Ordinal.Laws.predecessor(throwsAndStaysAtZero:)`
+- `Ordinal.Laws.range(countsTheDistanceBetweenItsBounds:)`
+- `Ordinal.Laws.retreat(_:by:stopsAt:)`
+- `Ordinal.Laws.subtraction(givesTheSignedOffsetFrom:to:)`
+- `Ordinal.Laws.successor(throwsAndStaysAtTheLargestPosition:)`

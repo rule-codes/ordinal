@@ -11,7 +11,8 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Ordinal", targets: ["Ordinal"])
+        .library(name: "Ordinal", targets: ["Ordinal"]),
+        .library(name: "Ordinal Test Support", targets: ["Ordinal Test Support"]),
     ],
     dependencies: [
 
@@ -60,10 +61,18 @@ let package = Package(
             ],
             path: "Sources/Ordinal"
         ),
+        .target(
+            name: "Ordinal Test Support",
+            dependencies: [
+                .target(name: "Ordinal")
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Ordinal Tests",
             dependencies: [
                 .target(name: "Ordinal"),
+                .target(name: "Ordinal Test Support"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Cardinal", package: "cardinal"),
                 .product(name: "Difference", package: "difference"),
