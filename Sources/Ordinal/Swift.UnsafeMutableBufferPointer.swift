@@ -4,6 +4,8 @@ public import Tagged
 extension Swift.UnsafeMutableBufferPointer where Element: ~Copyable {
 
     @inlinable
+    // swift-linter:disable:next unsafe pointer in public signature
+    // REASON: the declaration extends a pointer type; no span form states it.
     public init(
         start: UnsafeMutablePointer<Element>?,
         count: Tagged<Element, Ordinal>.Count
