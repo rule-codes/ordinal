@@ -1,13 +1,6 @@
 public import Addition
 public import Property
 
-extension Ordinal.`Protocol` {
-    @inlinable
-    public var successor: Property<Addition.Successor, Self> {
-        Property(self)
-    }
-}
-
 extension Property where Tag == Addition.Successor, Base: Ordinal.`Protocol` {
 
     @inlinable

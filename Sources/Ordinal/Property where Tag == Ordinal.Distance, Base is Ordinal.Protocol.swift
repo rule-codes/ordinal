@@ -1,15 +1,6 @@
 public import Cardinal
-public import Carrier
 public import Property
 public import Subtraction
-
-extension Ordinal.`Protocol` {
-
-    @inlinable
-    public var distance: Property<Ordinal.Distance, Self> {
-        Property(self)
-    }
-}
 
 extension Property where Tag == Ordinal.Distance, Base: Ordinal.`Protocol` {
 

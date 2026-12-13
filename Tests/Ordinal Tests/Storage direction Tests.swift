@@ -140,7 +140,7 @@ private struct OtherDomain: ~Copyable, ~Escapable {}
 private struct SignedIndices: MutableCollection, RangeReplaceableCollection {
     var values = [10, 20]
     var startIndex: Int { -1 }
-    var endIndex: Int { values.count - 1 }
+    var endIndex: Int { startIndex + values.count }
     func index(after i: Int) -> Int { i + 1 }
     subscript(i: Int) -> Int {
         get { values[i + 1] }

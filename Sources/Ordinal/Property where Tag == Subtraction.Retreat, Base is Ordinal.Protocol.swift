@@ -1,14 +1,5 @@
-public import Cardinal
 public import Property
 public import Subtraction
-
-extension Ordinal.`Protocol` {
-
-    @inlinable
-    public var retreat: Property<Subtraction.Retreat, Self> {
-        Property(self)
-    }
-}
 
 extension Property where Tag == Subtraction.Retreat, Base: Ordinal.`Protocol` {
 

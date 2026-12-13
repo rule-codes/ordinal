@@ -8,7 +8,7 @@ extension Swift.Array {
         count: Tagged<Tag, Cardinal>,
         _ element: (Tagged<Tag, Ordinal>) throws(E) -> Element
     ) throws(E) {
-        guard let n = try? Int(count.underlying) else {
+        guard let n = Int(exactly: count.underlying) else {
             preconditionFailure("Array count is not representable as Int")
         }
         self = try (0..<n).map { (index: Int) throws(E) -> Element in

@@ -1,13 +1,6 @@
 public import Property
 public import Subtraction
 
-extension Ordinal.`Protocol` {
-    @inlinable
-    public var predecessor: Property<Subtraction.Predecessor, Self> {
-        Property(self)
-    }
-}
-
 extension Property where Tag == Subtraction.Predecessor, Base: Ordinal.`Protocol` {
 
     @inlinable

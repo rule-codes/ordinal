@@ -1,14 +1,5 @@
 public import Addition
-public import Cardinal
 public import Property
-
-extension Ordinal.`Protocol` {
-
-    @inlinable
-    public var advance: Property<Addition.Advancement, Self> {
-        Property(self)
-    }
-}
 
 extension Property where Tag == Addition.Advancement, Base: Ordinal.`Protocol` {
 

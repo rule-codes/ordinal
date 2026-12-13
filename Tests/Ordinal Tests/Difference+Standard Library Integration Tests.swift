@@ -19,8 +19,6 @@ private final class DeinitProbe {
     deinit { onDeinit() }
 }
 
-enum `Difference Tests` {}
-
 extension `Difference Tests` {
     @Suite
     struct `Standard Library Integration` {

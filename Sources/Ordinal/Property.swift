@@ -11,7 +11,7 @@ extension Property::Property {
         from source: UnsafeMutablePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count
     ) where Tag == UnsafeMutablePointer<Pointee>.Move, Base == UnsafeMutablePointer<Pointee> {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Move count is not representable as Int")
         }
         unsafe base.moveInitialize(
@@ -27,7 +27,7 @@ extension Property::Property {
         from source: UnsafeMutablePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count
     ) where Tag == UnsafeMutablePointer<Pointee>.Move, Base == UnsafeMutablePointer<Pointee> {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Move count is not representable as Int")
         }
         unsafe base.moveUpdate(from: source, count: length)

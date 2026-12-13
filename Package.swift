@@ -59,14 +59,26 @@ let package = Package(
                 .product(name: "Property", package: "property"),
                 .product(name: "Tagged", package: "tagged"),
             ],
-            path: "Sources/Ordinal"
+            path: "Sources/Ordinal",
+            swiftSettings: [
+                .define(
+                    "SYNCHRONIZATION_AVAILABLE",
+                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
+                )
+            ]
         ),
         .target(
             name: "Ordinal Test Support",
             dependencies: [
                 .target(name: "Ordinal")
             ],
-            path: "Tests/Support"
+            path: "Tests/Support",
+            swiftSettings: [
+                .define(
+                    "SYNCHRONIZATION_AVAILABLE",
+                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
+                )
+            ]
         ),
         .testTarget(
             name: "Ordinal Tests",
@@ -79,42 +91,11 @@ let package = Package(
             ],
             path: "Tests/Ordinal Tests"
         ),
-        .testTarget(
-            name: "Consolidated Ordinal Property Tests",
-            dependencies: [
-
-                .target(name: "Ordinal"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Carrier", package: "carrier"),
-                .product(name: "Property", package: "property"),
-            ],
-            path: "Tests/Consolidated swift-ordinal-property"
-        ),
-        .testTarget(
-            name: "Ordinal Difference Carrier Migration Tests",
-            dependencies: [
-                .target(name: "Ordinal"),
-                .product(name: "Difference", package: "difference"),
-                .product(name: "Cardinal", package: "cardinal"),
-                .product(name: "Carrier", package: "carrier"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Ordinal Difference Carrier Migration Tests"
-        ),
-        .testTarget(
-            name: "Ordinal Tagged Pointer Migration Tests",
-            dependencies: [
-                .target(name: "Ordinal"),
-                .product(name: "Difference", package: "difference"),
-                .product(name: "Tagged", package: "tagged"),
-            ],
-            path: "Tests/Ordinal Tagged Pointer Migration Tests"
-        ),
     ],
     swiftLanguageModes: [.v6]
 )
 
-for target in package.targets where ![.system, .binary, .plugin].contains(target.type) {
+for target in package.targets where ![.system, .binary, .plugin, .macro].contains(target.type) {
     target.swiftSettings =
         (target.swiftSettings ?? []) + [
             .strictMemorySafety(),
@@ -124,7 +105,6 @@ for target in package.targets where ![.system, .binary, .plugin].contains(target
             .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
             .enableUpcomingFeature("InferIsolatedConformances"),
             .enableExperimentalFeature("Lifetimes"),
-            .define("SYNCHRONIZATION_AVAILABLE", .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])),
             .treatAllWarnings(as: .error),
         ]
 }

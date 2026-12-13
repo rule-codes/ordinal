@@ -2,6 +2,8 @@ public import Addition
 public import Cardinal
 public import Carrier
 public import Difference
+public import Property
+public import Subtraction
 public import Tagged
 
 extension Ordinal {
@@ -75,5 +77,43 @@ extension Ordinal.`Protocol` {
     @inlinable
     public static func += (lhs: inout Self, rhs: Count) {
         lhs = lhs + rhs
+    }
+}
+
+extension Ordinal.`Protocol` {
+
+    @inlinable
+    public var advance: Property<Addition.Advancement, Self> {
+        Property(self)
+    }
+}
+
+extension Ordinal.`Protocol` {
+
+    @inlinable
+    public var distance: Property<Ordinal.Distance, Self> {
+        Property(self)
+    }
+}
+
+extension Ordinal.`Protocol` {
+    @inlinable
+    public var predecessor: Property<Subtraction.Predecessor, Self> {
+        Property(self)
+    }
+}
+
+extension Ordinal.`Protocol` {
+
+    @inlinable
+    public var retreat: Property<Subtraction.Retreat, Self> {
+        Property(self)
+    }
+}
+
+extension Ordinal.`Protocol` {
+    @inlinable
+    public var successor: Property<Addition.Successor, Self> {
+        Property(self)
     }
 }

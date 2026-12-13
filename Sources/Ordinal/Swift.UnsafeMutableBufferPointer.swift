@@ -10,7 +10,7 @@ extension Swift.UnsafeMutableBufferPointer where Element: ~Copyable {
         start: UnsafeMutablePointer<Element>?,
         count: Tagged<Element, Ordinal>.Count
     ) {
-        guard let length = try? Int(count.underlying) else {
+        guard let length = Int(exactly: count.underlying) else {
             preconditionFailure("Buffer count is not representable as Int")
         }
         unsafe self.init(start: start, count: length)
