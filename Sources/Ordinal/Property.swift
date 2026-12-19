@@ -5,8 +5,7 @@ public import Tagged
 extension Property::Property {
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration extends a pointer type; no span form states it.
+    @unsafe
     public func initialize<Pointee: ~Copyable>(
         from source: UnsafeMutablePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count
@@ -21,8 +20,7 @@ extension Property::Property {
     }
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration extends a pointer type; no span form states it.
+    @unsafe
     public func update<Pointee>(
         from source: UnsafeMutablePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count

@@ -36,8 +36,7 @@ extension Swift.UnsafeMutablePointer {
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func + <Pointee: ~Copyable>(
     lhs: UnsafeMutablePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
@@ -49,8 +48,7 @@ public func + <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func + <Pointee: ~Copyable>(
     lhs: Tagged<Pointee, Ordinal>.Offset,
     rhs: UnsafeMutablePointer<Pointee>
@@ -59,8 +57,7 @@ public func + <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func - <Pointee: ~Copyable>(
     lhs: UnsafeMutablePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
@@ -72,8 +69,7 @@ public func - <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func - <Pointee: ~Copyable>(
     lhs: UnsafeMutablePointer<Pointee>,
     rhs: UnsafeMutablePointer<Pointee>
@@ -114,8 +110,7 @@ extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
 extension Swift.UnsafeMutablePointer {
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration extends a pointer type; no span form states it.
+    @unsafe
     public static func allocate(
         capacity: Tagged<Pointee, Ordinal>.Count
     ) -> UnsafeMutablePointer {
@@ -134,8 +129,7 @@ extension Swift.UnsafeMutablePointer {
     }
 
     @inlinable
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration extends a pointer type; no span form states it.
+    @unsafe
     public func initialize(
         from source: UnsafePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count
@@ -162,8 +156,7 @@ extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
 
     @inlinable
     @discardableResult
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the declaration extends a pointer type; no span form states it.
+    @unsafe
     public func deinitialize(
         count: Tagged<Pointee, Ordinal>.Count
     ) -> UnsafeMutableRawPointer {

@@ -13,8 +13,7 @@ extension Swift.UnsafePointer {
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func + <Pointee: ~Copyable>(
     lhs: UnsafePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
@@ -26,8 +25,7 @@ public func + <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func + <Pointee: ~Copyable>(
     lhs: Tagged<Pointee, Ordinal>.Offset,
     rhs: UnsafePointer<Pointee>
@@ -36,8 +34,7 @@ public func + <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func - <Pointee: ~Copyable>(
     lhs: UnsafePointer<Pointee>,
     rhs: Tagged<Pointee, Ordinal>.Offset
@@ -49,8 +46,7 @@ public func - <Pointee: ~Copyable>(
 }
 
 @_transparent
-// swift-linter:disable:next unsafe pointer in public signature
-// REASON: the declaration extends a pointer type; no span form states it.
+@unsafe
 public func - <Pointee: ~Copyable>(
     lhs: UnsafePointer<Pointee>,
     rhs: UnsafePointer<Pointee>
