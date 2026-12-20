@@ -83,28 +83,28 @@ func `an atomic position advances within its capacity and wraps to zero`() {
     }
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `adding a count traps on overflow`() async {
     await #expect(processExitsWith: .failure) {
         _ = Ordinal(UInt.max) + Cardinal.one
     }
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `unchecked distance traps when the target is behind`() async {
     await #expect(processExitsWith: .failure) {
         _ = Ordinal(5 as UInt).distance.unchecked(to: Ordinal(4 as UInt))
     }
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `remainder by a zero count traps`() async {
     await #expect(processExitsWith: .failure) {
         _ = Ordinal(5 as UInt) % Cardinal.zero
     }
 }
 
-@Test
+@Test(.timeLimit(.minutes(1)))
 func `a range from a start and count traps when its end would overflow`() async {
     await #expect(processExitsWith: .failure) {
         _ = Swift.Range(start: Ordinal(UInt.max), count: Cardinal.one)
