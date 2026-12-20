@@ -25,6 +25,14 @@
             Int(bitPattern: position)
         }
 
+        static func ordinalPointee(_ pointer: UnsafePointer<Int>, _ position: some Ordinal.`Protocol`) -> Int {
+            pointer[position]
+        }
+
+        static func ordinalPointee(_ pointer: UnsafeMutablePointer<Int>, _ position: some Ordinal.`Protocol`) -> Int {
+            pointer[position]
+        }
+
         static func withOrdinalBuffer(_ body: (UnsafeMutablePointer<Int>) -> Void) {
             let pointer = UnsafeMutablePointer<Int>.allocate(capacity: 4)
             pointer.initialize(repeating: 0, count: 4)
@@ -563,6 +571,106 @@
                 let raw = UnsafeMutableRawPointer(pointer)
                 Self.record("Swift.UnsafeMutableRawPointer.storeBytes(of:toByteOffset:as:)", expected: 0) {
                     raw.storeBytes(of: 9 as UInt8, toByteOffset: Self.ordinalPositionThree, as: UInt8.self)
+                }
+            }
+        }
+
+        @Test
+        func `Ordinal.init(_: Difference)`() {
+            Self.record("Ordinal.init(_: Difference)", expected: 0) {
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Ordinal(Self.ordinalDifference))
+                } catch {}
+            }
+        }
+
+        @Test
+        func `Tagged.init(_: O)`() {
+            Self.record("Tagged.init(_: O)", expected: 0) {
+                Benchmark.consume(Position.Offset(Self.ordinalPositionThree))
+            }
+        }
+
+        @Test
+        func `Property.saturating(by: Base.Count)`() {
+            Self.record("Property.saturating(by: Base.Count)", expected: 0) {
+                Benchmark.consume(Self.ordinalPositionOne.advance.saturating(by: Self.ordinalCount))
+                Benchmark.consume(Self.ordinalPositionThree.retreat.saturating(by: Self.ordinalCount))
+            }
+        }
+
+        @Test
+        func `Property.exact(by: Base.Count)`() {
+            Self.record("Property.exact(by: Base.Count)", expected: 0) {
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalPositionOne.advance.exact(by: Self.ordinalCount))
+                    Benchmark.consume(try Self.ordinalPositionThree.retreat.exact(by: Self.ordinalCount))
+                } catch {}
+            }
+        }
+
+        @Test
+        func `Property.clamped(by: Base.Count, to: Base)`() {
+            Self.record("Property.clamped(by: Base.Count, to: Base)", expected: 0) {
+                Benchmark.consume(
+                    Self.ordinalPositionOne.advance.clamped(by: Self.ordinalCount, to: Self.ordinalPositionThree)
+                )
+                Benchmark.consume(
+                    Self.ordinalPositionThree.retreat.clamped(by: Self.ordinalCount, to: Self.ordinalPositionOne)
+                )
+            }
+        }
+
+        @Test
+        func `Swift.Int.init(exactly: Tagged<Tag, Ordinal>)`() {
+            Self.record("Swift.Int.init(exactly: Tagged<Tag, Ordinal>)", expected: 0) {
+                Benchmark.consume(Int(exactly: Self.ordinalPositionThree))
+            }
+        }
+
+        @Test
+        func `Swift.Int.init(bitPattern: some Ordinal.Protocol)`() {
+            Self.record("Swift.Int.init(bitPattern: some Ordinal.`Protocol`)", expected: 0) {
+                Benchmark.consume(Self.ordinalBitPattern(Self.ordinalThree))
+                Benchmark.consume(Self.ordinalBitPattern(Self.ordinalPositionThree))
+            }
+        }
+
+        @Test
+        func `Swift.UnsafePointer.subscript(_: Tagged<Pointee, Ordinal>)`() {
+            Self.withOrdinalBuffer { pointer in
+                let constant = UnsafePointer(pointer)
+                Self.record("Swift.UnsafePointer.subscript(_: Tagged<Pointee, Ordinal>)", expected: 0) {
+                    Benchmark.consume(constant[Self.ordinalPositionThree])
+                }
+            }
+        }
+
+        @Test
+        func `Swift.UnsafePointer.subscript(_: some Ordinal.Protocol)`() {
+            Self.withOrdinalBuffer { pointer in
+                let constant = UnsafePointer(pointer)
+                Self.record("Swift.UnsafePointer.subscript(_: some Ordinal.`Protocol`)", expected: 0) {
+                    Benchmark.consume(Self.ordinalPointee(constant, Self.ordinalThree))
+                }
+            }
+        }
+
+        @Test
+        func `Swift.UnsafeMutablePointer.subscript(_: Tagged<Pointee, Ordinal>)`() {
+            Self.withOrdinalBuffer { pointer in
+                Self.record("Swift.UnsafeMutablePointer.subscript(_: Tagged<Pointee, Ordinal>)", expected: 0) {
+                    pointer[Self.ordinalPositionOne] = pointer[Self.ordinalPositionThree]
+                    Benchmark.consume(pointer[Self.ordinalPositionOne])
+                }
+            }
+        }
+
+        @Test
+        func `Swift.UnsafeMutablePointer.subscript(_: some Ordinal.Protocol)`() {
+            Self.withOrdinalBuffer { pointer in
+                Self.record("Swift.UnsafeMutablePointer.subscript(_: some Ordinal.`Protocol`)", expected: 0) {
+                    Benchmark.consume(Self.ordinalPointee(pointer, Self.ordinalThree))
                 }
             }
         }
