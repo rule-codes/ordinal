@@ -4,6 +4,14 @@ Use this package when you need a zero-based position that can't be negative and 
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ordinal", branch: "main")`
+- `.product(name: "Ordinal", package: "ordinal")`
+- `.product(name: "Ordinal Test Support", package: "ordinal")`
+
 ## Products
 
 - `Ordinal` (library)
@@ -35,6 +43,10 @@ Class: atom.
 - `Tagged.Domain` (typealias)
 - `Tagged.Offset` (typealias)
 - `UnsafeMutablePointer.Move` (enum)
+
+### Ordinal_Test_Support
+
+- `Ordinal.Laws` (enum)
 
 ## Laws
 
