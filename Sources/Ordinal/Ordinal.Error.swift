@@ -1,6 +1,6 @@
 extension Ordinal {
 
-    public enum Error: Swift.Error, Hashable, Sendable {
+    public enum Error: Swift.Error, Hashable {
 
         case overflow
 
