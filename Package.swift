@@ -63,7 +63,7 @@ let package = Package(
             swiftSettings: [
                 .define(
                     "SYNCHRONIZATION_AVAILABLE",
-                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
+                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows, .wasi])
                 )
             ]
         ),
@@ -76,7 +76,7 @@ let package = Package(
             swiftSettings: [
                 .define(
                     "SYNCHRONIZATION_AVAILABLE",
-                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows])
+                    .when(platforms: [.macOS, .iOS, .tvOS, .watchOS, .visionOS, .linux, .windows, .wasi])
                 )
             ]
         ),
