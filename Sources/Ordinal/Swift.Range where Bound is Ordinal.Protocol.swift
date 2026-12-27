@@ -18,4 +18,9 @@ extension Swift.Range where Bound: Ordinal.`Protocol` {
     public init(start: Bound, count: Bound.Count) {
         unsafe self.init(uncheckedBounds: (lower: start, upper: start + count))
     }
+
+    @inlinable
+    public init(start: Bound, clamping count: Bound.Count) {
+        unsafe self.init(uncheckedBounds: (lower: start, upper: start.advance.saturating(by: count)))
+    }
 }

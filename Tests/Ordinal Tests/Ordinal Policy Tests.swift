@@ -107,5 +107,22 @@ extension Ordinal {
             #expect(!range.isEmpty)
             #expect(empty.isEmpty)
         }
+
+        @Test
+        func `a clamped range stops at the largest position`() {
+            let clamped = Swift.Range(start: Ordinal(UInt.max - 2), clamping: Cardinal(5 as UInt))
+            #expect(clamped == Ordinal(UInt.max - 2)..<Ordinal(UInt.max))
+        }
+
+        @Test
+        func `an array element is read and written at an unchecked position`() {
+            var contiguous: ContiguousArray = [10, 20]
+            var inline: InlineArray<2, Int> = [10, 20]
+            contiguous[unchecked: Ordinal(1 as UInt)] = 21
+            inline[unchecked: Ordinal(1 as UInt)] = 22
+            #expect([10, 20][unchecked: Ordinal.zero] == 10)
+            #expect(contiguous[unchecked: Ordinal(1 as UInt)] == 21)
+            #expect(inline[unchecked: Ordinal(1 as UInt)] == 22)
+        }
     }
 }

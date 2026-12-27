@@ -27,3 +27,14 @@ extension Swift.Array {
         return self[index]
     }
 }
+
+extension Swift.Array {
+
+    @inlinable
+    public subscript(unchecked position: some Ordinal.`Protocol`) -> Element {
+        guard let index = Int(exactly: position.ordinal) else {
+            preconditionFailure("Array position is not representable as Int")
+        }
+        return self[index]
+    }
+}
