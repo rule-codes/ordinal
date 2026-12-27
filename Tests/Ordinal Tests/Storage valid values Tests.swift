@@ -39,11 +39,12 @@ extension `Storage valid values Tests` {
             }
             #expect(visited == Array(0..<raw))
             #expect(values == visited)
+            #expect(visited.count == Int(raw))
         }
 
         @Test
         func `array factories preserve their precise error type`() {
-            func build() throws(ElementFailure) -> [Int] {
+            func build() throws(ElementFailure) -> [Int]? {
                 try Array(count: Tagged<StorageDomain, Cardinal>(Cardinal(2))) {
                     (_: Tagged<StorageDomain, Ordinal>) throws(ElementFailure) -> Int in
                     throw .element
@@ -57,38 +58,39 @@ extension `Storage valid values Tests` {
             let first = Tagged<StorageDomain, Ordinal>(Ordinal.zero)
             let last = Tagged<StorageDomain, Ordinal>(Ordinal(2))
             let array = [10, 20, 30]
-            #expect(array[first] == 10)
-            #expect(array[last] == 30)
+            #expect(array[unchecked: first] == 10)
+            #expect(array[unchecked: last] == 30)
 
             var contiguous = ContiguousArray(array)
-            contiguous[first] = 11
-            contiguous[last] = 31
-            #expect(contiguous[first] == 11)
-            #expect(contiguous[last] == 31)
+            contiguous[unchecked: first] = 11
+            contiguous[unchecked: last] = 31
+            #expect(contiguous[unchecked: first] == 11)
+            #expect(contiguous[unchecked: last] == 31)
 
             var inline: InlineArray<3, Int> = [10, 20, 30]
-            inline[first] = 12
-            inline[last] = 32
-            #expect(inline[first] == 12)
-            #expect(inline[last] == 32)
+            inline[unchecked: first] = 12
+            inline[unchecked: last] = 32
+            #expect(inline[unchecked: first] == 12)
+            #expect(inline[unchecked: last] == 32)
         }
 
         @Test
-        func `slice mutations preserve absolute collection indices`() {
+        func `slice mutations preserve absolute collection indices`() throws(Ordinal.Error) {
             var slice = [10, 20, 30, 40][1...]
-            slice.swapAt(Ordinal(1), Ordinal(3))
+            try slice.swapAt(Ordinal(1), Ordinal(3))
             #expect(slice.startIndex == 1)
             #expect(Array(slice) == [40, 30, 20])
-            #expect(slice.remove(at: Ordinal(2)) == 30)
-            slice.insert(99, at: Ordinal(2))
+            let removed = try slice.remove(at: Ordinal(2))
+            #expect(removed == 30)
+            try slice.insert(99, at: Ordinal(2))
             #expect(Array(slice) == [40, 99, 20])
         }
 
         @Test
-        func `zero counts construct empty buffers without storage`() {
+        func `zero counts construct empty buffers without storage`() throws {
             let count = Tagged<Int, Cardinal>(Cardinal(UInt.zero))
-            let immutable = unsafe UnsafeBufferPointer<Int>(start: nil, count: count)
-            let mutable = unsafe UnsafeMutableBufferPointer<Int>(start: nil, count: count)
+            let immutable = try unsafe UnsafeBufferPointer<Int>(start: nil, count: count)
+            let mutable = try unsafe UnsafeMutableBufferPointer<Int>(start: nil, count: count)
             let immutableIsEmpty = immutable.isEmpty
             let mutableIsEmpty = mutable.isEmpty
             #expect(immutableIsEmpty)
@@ -96,27 +98,27 @@ extension `Storage valid values Tests` {
         }
 
         @Test
-        func `typed buffers and spans retain valid counts and mutations`() {
+        func `typed buffers and spans retain valid counts and mutations`() throws {
             var values = [10, 20]
-            values.withUnsafeMutableBufferPointer { original in
+            try values.withUnsafeMutableBufferPointer { original in
                 let pointer = original.baseAddress!
                 let count = Tagged<Int, Cardinal>(Cardinal(2))
                 let first = Tagged<Int, Ordinal>(Ordinal.zero)
                 let last = Tagged<Int, Ordinal>(Ordinal(1))
-                let immutable = unsafe UnsafeBufferPointer(start: UnsafePointer(pointer), count: count)
+                let immutable = try unsafe UnsafeBufferPointer(start: UnsafePointer(pointer), count: count)
                 #expect(immutable.count == 2)
                 #expect(unsafe immutable[first] == 10)
                 #expect(unsafe immutable[last] == 20)
-                let mutable = unsafe UnsafeMutableBufferPointer(start: pointer, count: count)
+                let mutable = try unsafe UnsafeMutableBufferPointer(start: pointer, count: count)
                 unsafe mutable[last] = 21
                 #expect(unsafe mutable[last] == 21)
 
-                let span = unsafe Span(_unsafeStart: UnsafePointer(pointer), count: count)
+                let span = try unsafe Span(_unsafeStart: UnsafePointer(pointer), count: count)
                 #expect(span.count == 2)
                 #expect(span[1] == 21)
-                var mutableSpan = unsafe MutableSpan(_unsafeStart: pointer, count: count)
+                var mutableSpan = try unsafe MutableSpan(_unsafeStart: pointer, count: count)
                 mutableSpan[0] = 11
-                let empty = unsafe Span(
+                let empty = try unsafe Span(
                     _unsafeStart: UnsafePointer(pointer),
                     count: Tagged<Int, Cardinal>(Cardinal(UInt.zero))
                 )
@@ -127,12 +129,12 @@ extension `Storage valid values Tests` {
         }
 
         @Test
-        func `output spans preserve initialized values while swapping`() {
+        func `output spans preserve initialized values while swapping`() throws {
             var values = [10, 20]
-            values.withUnsafeMutableBufferPointer { buffer in
+            try values.withUnsafeMutableBufferPointer { buffer in
                 var output = unsafe OutputSpan(buffer: buffer, initializedCount: 2)
-                output.swapAt(Ordinal.zero, Ordinal(1))
-                output.swapAt(Ordinal.zero, Ordinal.zero)
+                try output.swapAt(Ordinal.zero, Ordinal(1))
+                try output.swapAt(Ordinal.zero, Ordinal.zero)
                 let count = unsafe output.finalize(for: buffer)
                 #expect(count == 2)
             }
@@ -140,17 +142,17 @@ extension `Storage valid values Tests` {
         }
 
         @Test
-        func `raw pointer positions retain forward byte offsets`() {
+        func `raw pointer positions retain forward byte offsets`() throws {
             var bytes: [UInt8] = [10, 20]
-            bytes.withUnsafeMutableBytes { buffer in
+            try bytes.withUnsafeMutableBytes { buffer in
                 let mutable = buffer.baseAddress!
                 let immutable = UnsafeRawPointer(mutable)
                 let position = Tagged<StorageDomain, Ordinal>(Ordinal(1))
-                #expect(unsafe mutable.distance(to: mutable.advanced(by: position)) == 1)
-                #expect(unsafe immutable.distance(to: immutable.advanced(by: position)) == 1)
-                #expect(unsafe mutable.load(fromByteOffset: position, as: UInt8.self) == 20)
-                #expect(unsafe immutable.load(fromByteOffset: position, as: UInt8.self) == 20)
-                unsafe mutable.storeBytes(of: UInt8(21), toByteOffset: position, as: UInt8.self)
+                #expect(try unsafe mutable.distance(to: mutable.advanced(by: position)) == 1)
+                #expect(try unsafe immutable.distance(to: immutable.advanced(by: position)) == 1)
+                #expect(try unsafe mutable.load(fromByteOffset: position, as: UInt8.self) == 20)
+                #expect(try unsafe immutable.load(fromByteOffset: position, as: UInt8.self) == 20)
+                try unsafe mutable.storeBytes(of: UInt8(21), toByteOffset: position, as: UInt8.self)
             }
             #expect(bytes == [10, 21])
         }

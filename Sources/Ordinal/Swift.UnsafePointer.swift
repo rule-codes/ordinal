@@ -1,14 +1,25 @@
 public import Difference
 public import Tagged
 
+extension Swift.UnsafePointer where Pointee: ~Copyable {
+
+    @_transparent
+    @unsafe
+    @usableFromInline
+    internal func pointer(at position: some Ordinal.`Protocol`) -> Self {
+        guard let distance = Int(exactly: position.ordinal) else {
+            preconditionFailure("Pointer position is not representable as Int")
+        }
+        return unsafe self.advanced(by: distance)
+    }
+}
+
 extension Swift.UnsafePointer {
 
     @inlinable
+    @unsafe
     public subscript(_ position: some Ordinal.`Protocol`) -> Pointee {
-        guard let index = Int(exactly: position.ordinal) else {
-            preconditionFailure("Pointer position is not representable as Int")
-        }
-        return unsafe self[index]
+        unsafe pointer(at: position).pointee
     }
 }
 
@@ -59,10 +70,11 @@ public func - <Pointee: ~Copyable>(
 extension Swift.UnsafePointer where Pointee: ~Copyable {
 
     @inlinable @inline(always)
+    @unsafe
     public subscript(index: Tagged<Pointee, Ordinal>) -> Pointee {
         @_transparent
         unsafeAddress {
-            unsafe self + Tagged<Pointee, Ordinal>.Offset(fromZero: index)
+            unsafe pointer(at: index)
         }
     }
 }

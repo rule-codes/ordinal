@@ -5,8 +5,24 @@
 extension Ordinal {
 
     @inlinable
-    public init<T: UnsignedInteger>(_ value: T) {
+    public init(_ value: UInt8) {
         self.init(UInt(value))
+    }
+
+    @inlinable
+    public init(_ value: UInt16) {
+        self.init(UInt(value))
+    }
+
+    @inlinable
+    public init(_ value: UInt32) {
+        self.init(UInt(value))
+    }
+
+    @inlinable
+    public init<T: UnsignedInteger>(_ value: T) throws(Ordinal.Error) {
+        guard let position = UInt(exactly: value) else { throw .overflow }
+        self.init(position)
     }
 }
 

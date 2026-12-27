@@ -20,19 +20,22 @@
         @inlinable
         public func advance<C: Carrier.`Protocol`<Cardinal>>(
             within capacity: C
-        ) -> Value
+        ) throws(Ordinal.Error) -> Value
         where Value.Domain == C.Domain {
-            while true {
-                let current = load(ordering: .relaxed)
-                let next = (current + C.one) % capacity
-                let result = compareExchange(
+            let size = capacity.cardinal.rawValue
+            guard size > 0 else { throw .zeroDivisor }
+            var current = load(ordering: .relaxed)
+            var exchanged = false
+            while !exchanged {
+                let place = current.ordinal.rawValue % size
+                (exchanged, current) = compareExchange(
                     expected: current,
-                    desired: next,
+                    desired: Value(Ordinal(place == size - 1 ? 0 : place + 1)),
                     successOrdering: .relaxed,
                     failureOrdering: .relaxed
                 )
-                if result.exchanged { return current }
             }
+            return current
         }
     }
 #endif

@@ -96,10 +96,10 @@ extension `Ordinal Tests`.`Tagged ordinals retain their position domain through 
     }
 
     @Test
-    func `Tagged ordinal addition advances by the supplied count`() {
+    func `Tagged ordinal addition advances by the supplied count`() throws(Ordinal.Error) {
         let slot: Tagged::Tagged<SlotPosition, Ordinal> = 5
         let count: Tagged::Tagged<SlotPosition, Cardinal> = 3
-        let result = slot + count
+        let result = try slot + count
         #expect(result == 8)
     }
 
@@ -136,10 +136,10 @@ extension `Ordinal Tests`.`Tagged ordinals retain their position domain through 
     }
 
     @Test
-    func `A tagged range derives its upper bound from the start and count`() {
+    func `A tagged range derives its upper bound from the start and count`() throws(Ordinal.Error) {
         let start: Tagged::Tagged<SlotPosition, Ordinal> = 3
         let count: Tagged::Tagged<SlotPosition, Cardinal> = 5
-        let range = Swift.Range(start: start, count: count)
+        let range = try Swift.Range(start: start, count: count)
         #expect(range.lowerBound == start)
         #expect(range.upperBound == 8)
     }

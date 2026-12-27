@@ -31,23 +31,21 @@ import Testing
     }
 
     @Test
-    func `Typed counts allocate, initialize and update storage`() {
+    func `Typed counts allocate, initialize and update storage`() throws(Ordinal.Error) {
         let count = Tagged<Int, Ordinal>.Count(Cardinal(2))
-        let source = unsafe UnsafeMutablePointer<Int>.allocate(capacity: count)
-        let target = unsafe UnsafeMutablePointer<Int>.allocate(capacity: count)
-        defer {
-            unsafe source.deinitialize(count: count)
-            unsafe target.deinitialize(count: count)
-            unsafe source.deallocate()
-            unsafe target.deallocate()
-        }
-
-        unsafe source.initialize(repeating: 4, count: count)
-        unsafe target.initialize(from: source, count: count)
+        let source = try unsafe UnsafeMutablePointer<Int>.allocate(capacity: count)
+        let target = try unsafe UnsafeMutablePointer<Int>.allocate(capacity: count)
+        try unsafe source.initialize(repeating: 4, count: count)
+        try unsafe target.initialize(from: source, count: count)
         #expect(unsafe target[Ordinal(1)] == 4)
 
-        unsafe target.update(repeating: 9, count: count)
+        try unsafe target.update(repeating: 9, count: count)
         #expect(unsafe target[Ordinal(0)] == 9)
         #expect(unsafe target[Ordinal(1)] == 9)
+
+        try unsafe source.deinitialize(count: count)
+        try unsafe target.deinitialize(count: count)
+        unsafe source.deallocate()
+        unsafe target.deallocate()
     }
 }

@@ -9,10 +9,8 @@ extension Swift.MutableSpan where Element: ~Copyable {
     public init(
         _unsafeStart start: UnsafeMutablePointer<Element>,
         count: Tagged<Element, Ordinal>.Count
-    ) {
-        guard let length = Int(exactly: count.underlying) else {
-            preconditionFailure("Span count is not representable as Int")
-        }
+    ) throws(Ordinal.Error) {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
         self = unsafe Swift.MutableSpan(
             _unsafeStart: start,
             count: length

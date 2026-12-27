@@ -9,5 +9,9 @@ extension Ordinal {
         case negativeSource(Int)
 
         case notForward
+
+        case outOfBounds(Ordinal)
+
+        case zeroDivisor
     }
 }

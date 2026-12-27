@@ -42,14 +42,15 @@ import Testing
     }
 
     @Test
-    func `A count added before a position advances it`() {
-        #expect(Cardinal(3) + Ordinal(2) == Ordinal(5))
+    func `A count added before a position advances it`() throws(Ordinal.Error) {
+        let advanced = try Cardinal(3) + Ordinal(2)
+        #expect(advanced == Ordinal(5))
     }
 
     @Test
-    func `A position advances in place by any carrier of a count`() {
+    func `A position advances in place by any carrier of a count`() throws(Ordinal.Error) {
         var position = Ordinal(2)
-        position += Length(Cardinal(4))
+        try position += Length(Cardinal(4))
         #expect(position == Ordinal(6))
     }
 }

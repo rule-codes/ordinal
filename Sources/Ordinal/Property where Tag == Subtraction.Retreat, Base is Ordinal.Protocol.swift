@@ -36,11 +36,6 @@ extension Property where Tag == Subtraction.Retreat, Base: Ordinal.`Protocol` {
         by count: Base.Count,
         to bound: Base
     ) -> Base {
-
-        guard bound.ordinal < base.ordinal else {
-            return bound
-        }
-
         let result = Subtraction.Retreat.reporting(
             base.ordinal.rawValue,
             by: count.cardinal.rawValue

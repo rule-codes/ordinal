@@ -5,9 +5,12 @@ extension Swift.OutputSpan where Element: ~Copyable {
     public mutating func swapAt(
         _ i: some Ordinal.`Protocol`,
         _ j: some Ordinal.`Protocol`
-    ) {
-        guard let first = Int(exactly: i.ordinal), let second = Int(exactly: j.ordinal) else {
-            preconditionFailure("Span position is not representable as Int")
+    ) throws(Ordinal.Error) {
+        guard let first = Int(exactly: i.ordinal), first < count else {
+            throw .outOfBounds(i.ordinal)
+        }
+        guard let second = Int(exactly: j.ordinal), second < count else {
+            throw .outOfBounds(j.ordinal)
         }
         swapAt(first, second)
     }

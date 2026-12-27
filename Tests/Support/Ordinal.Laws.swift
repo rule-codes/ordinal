@@ -107,8 +107,11 @@ extension Ordinal.Laws {
         countsTheDistanceBetweenItsBounds range: Swift.Range<O>
     ) -> Bool {
         let distance = Cardinal(range.upperBound.ordinal.rawValue - range.lowerBound.ordinal.rawValue)
-        let rebuilt = Swift.Range(start: range.lowerBound, count: range.count)
-        return range.count.cardinal == distance && rebuilt == range
+        let rebuilt = Result { () throws(Ordinal.Error) in
+            try Swift.Range(start: range.lowerBound, count: range.count)
+        }
+        return range.count.cardinal == distance && rebuilt == .success(range)
+            && Swift.Range(start: range.lowerBound, clamping: range.count) == range
     }
 }
 
@@ -123,11 +126,13 @@ extension Ordinal.Laws {
             O.Domain == C.Domain
         {
             let atomic = Atomic(position)
-            let returned = atomic.advance(within: capacity)
-            let stored = atomic.load(ordering: .relaxed)
-            let next = position.ordinal.rawValue + 1
-            let wrapped = next == capacity.cardinal.rawValue ? UInt.zero : next
-            return returned.ordinal == position.ordinal && stored.ordinal == Ordinal(wrapped)
+            let returned = Result { () throws(Ordinal.Error) in try atomic.advance(within: capacity).ordinal }
+            let stored = atomic.load(ordering: .relaxed).ordinal
+            let size = capacity.cardinal.rawValue
+            guard size > 0 else { return returned == .failure(.zeroDivisor) && stored == position.ordinal }
+            let place = position.ordinal.rawValue % size
+            let next = place == size - 1 ? UInt.zero : place + 1
+            return returned == .success(position.ordinal) && stored == Ordinal(next)
         }
     }
 #endif

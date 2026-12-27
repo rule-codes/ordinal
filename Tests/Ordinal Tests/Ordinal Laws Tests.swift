@@ -1,7 +1,9 @@
 import Cardinal
+import Carrier
 import Difference
 import Ordinal
 import Ordinal_Test_Support
+import Synchronization
 import Tagged
 import Testing
 
@@ -71,8 +73,11 @@ func `every range of positions counts the distance between its bounds`() {
 }
 
 @Test
-func `an atomic position advances within its capacity and wraps to zero`() {
-    for (raw, capacity) in [(UInt(0), UInt(1)), (0, 3), (1, 3), (2, 3), (UInt.max - 1, UInt.max)] {
+func `an atomic position advances within its capacity, wraps to zero and refuses no capacity`() {
+    for (raw, capacity) in [
+        (UInt(0), UInt(1)), (0, 3), (1, 3), (2, 3), (7, 3), (UInt.max - 1, UInt.max), (UInt.max, 1), (UInt.max, 2),
+        (UInt.max, UInt.max), (0, 0), (5, 0),
+    ] {
         #expect(Ordinal.Laws.atomic(Ordinal(raw), advancesWithin: Cardinal(capacity)))
         #expect(
             Ordinal.Laws.atomic(
@@ -84,10 +89,17 @@ func `an atomic position advances within its capacity and wraps to zero`() {
 }
 
 @Test(.timeLimit(.minutes(1)))
-func `adding a count traps on overflow`() async {
-    await #expect(processExitsWith: .failure) {
-        _ = Ordinal(UInt.max) + Cardinal.one
+func `tasks that advance one atomic position each get a position of their own`() async throws {
+    let cursor = Cursor()
+    let taken = try await withThrowingTaskGroup(of: [Ordinal].self) { group in
+        for _ in 0..<4 {
+            group.addTask { try (0..<1_000).map { _ in try cursor.position.advance(within: Cardinal(4_000)) } }
+        }
+        return try await group.reduce(into: []) { $0 += $1 }
     }
+    #expect(taken.count == 4_000)
+    #expect(Set(taken).count == 4_000)
+    #expect(cursor.position.load(ordering: .relaxed) == .zero)
 }
 
 @Test(.timeLimit(.minutes(1)))
@@ -97,16 +109,85 @@ func `unchecked distance traps when the target is behind`() async {
     }
 }
 
-@Test(.timeLimit(.minutes(1)))
-func `remainder by a zero count traps`() async {
-    await #expect(processExitsWith: .failure) {
-        _ = Ordinal(5 as UInt) % Cardinal.zero
+private final class Cursor: Sendable {
+    let position = Atomic<Ordinal>(.zero)
+}
+
+private struct Mark: Ordinal.`Protocol`, Comparable {
+    typealias Domain = Never
+    typealias Count = Cardinal
+
+    let ordinal: Ordinal
+
+    init(_ ordinal: Ordinal) {
+        self.ordinal = ordinal
+    }
+
+    static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.ordinal > rhs.ordinal
     }
 }
 
-@Test(.timeLimit(.minutes(1)))
-func `a range from a start and count traps when its end would overflow`() async {
-    await #expect(processExitsWith: .failure) {
-        _ = Swift.Range(start: Ordinal(UInt.max), count: Cardinal.one)
+private struct Length: Carrier.`Protocol` {
+    typealias Domain = Never
+    typealias Underlying = Cardinal
+
+    let underlying: Cardinal
+
+    init(_ underlying: consuming Cardinal) {
+        self.underlying = underlying
     }
+}
+
+@Test
+func `adding a count throws only past the largest position`() throws(Ordinal.Error) {
+    let last = Ordinal(UInt.max)
+    let step = Length(.one)
+    let reached = try Ordinal(UInt.max - 1) + step
+    #expect(reached == last)
+    #expect(throws: Ordinal.Error.overflow) { try last + step }
+    #expect(throws: Ordinal.Error.overflow) { try step + last }
+    #expect(throws: Ordinal.Error.overflow) { try last + Cardinal.one }
+
+    var position = Ordinal(UInt.max - 1)
+    try position += Cardinal.one
+    #expect(position == last)
+    #expect(throws: Ordinal.Error.overflow) { try position += Cardinal.one }
+    #expect(throws: Ordinal.Error.overflow) { try position += step }
+    #expect(position == last)
+}
+
+@Test
+func `the remainder by a count throws only for a count of zero`() throws(Ordinal.Error) {
+    let remainder = try Ordinal(5 as UInt) % Cardinal(3)
+    #expect(remainder == Ordinal(2 as UInt))
+    #expect(throws: Ordinal.Error.zeroDivisor) { try Ordinal(5 as UInt) % Cardinal.zero }
+}
+
+@Test
+func `a range that would end past the largest position throws, or stops there when clamped`() {
+    let last = Ordinal(UInt.max)
+    #expect(throws: Ordinal.Error.overflow) { try Swift.Range(start: last, count: Cardinal.one) }
+    let clamped = Swift.Range(start: Ordinal(UInt.max - 2), clamping: Cardinal(5))
+    #expect(clamped == Ordinal(UInt.max - 2)..<last)
+    #expect(clamped.count == Cardinal(2))
+}
+
+@Test
+func `a range whose bounds run backwards holds no position`() {
+    let range = Mark(Ordinal(5 as UInt))..<Mark(Ordinal(3 as UInt))
+    #expect(range.isEmpty)
+    #expect(range.count == .zero)
+}
+
+@Test
+func `an unsigned integer becomes a position only when it is a UInt`() throws(Ordinal.Error) {
+    #expect(Ordinal(UInt8.max) == Ordinal(255 as UInt))
+    #expect(Ordinal(UInt16.max) == Ordinal(65_535 as UInt))
+    #expect(Ordinal(UInt32.max) == Ordinal(4_294_967_295 as UInt))
+    let position = try Ordinal(7 as UInt128)
+    #expect(position == Ordinal(7 as UInt))
+    let last = try Ordinal(UInt128(UInt.max))
+    #expect(last == Ordinal(UInt.max))
+    #expect(throws: Ordinal.Error.overflow) { try Ordinal(UInt128(UInt.max) + 1) }
 }

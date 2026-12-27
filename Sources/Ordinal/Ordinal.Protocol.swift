@@ -65,18 +65,13 @@ where Underlying: Ordinal.`Protocol`, Tag: ~Copyable & ~Escapable {
 extension Ordinal.`Protocol` {
 
     @inlinable
-    public static func + (lhs: Self, rhs: Count) -> Self {
-        let result = Addition.Advancement.reporting(
-            lhs.ordinal.rawValue,
-            by: rhs.cardinal.rawValue
-        )
-        precondition(!result.overflow, "Ordinal overflow in advancement")
-        return Self(Ordinal(result.value))
+    public static func + (lhs: Self, rhs: Count) throws(Ordinal.Error) -> Self {
+        try lhs.advance.exact(by: rhs)
     }
 
     @inlinable
-    public static func += (lhs: inout Self, rhs: Count) {
-        lhs = lhs + rhs
+    public static func += (lhs: inout Self, rhs: Count) throws(Ordinal.Error) {
+        lhs = try lhs + rhs
     }
 }
 

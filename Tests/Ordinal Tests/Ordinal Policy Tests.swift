@@ -91,12 +91,12 @@ extension Ordinal {
         }
 
         @Test
-        func `range composes ordinal start and cardinal count`() {
-            let range = Range<Position>(
+        func `range composes ordinal start and cardinal count`() throws(Ordinal.Error) {
+            let range = try Range<Position>(
                 start: Position(Ordinal(2 as UInt)),
                 count: Cardinal(3 as UInt)
             )
-            let empty = Range<Position>(
+            let empty = try Range<Position>(
                 start: Position(Ordinal(4 as UInt)),
                 count: Cardinal(UInt.zero)
             )
@@ -106,12 +106,6 @@ extension Ordinal {
             #expect(range.count.rawValue == 3)
             #expect(!range.isEmpty)
             #expect(empty.isEmpty)
-        }
-
-        @Test
-        func `a clamped range stops at the largest position`() {
-            let clamped = Swift.Range(start: Ordinal(UInt.max - 2), clamping: Cardinal(5 as UInt))
-            #expect(clamped == Ordinal(UInt.max - 2)..<Ordinal(UInt.max))
         }
 
         @Test

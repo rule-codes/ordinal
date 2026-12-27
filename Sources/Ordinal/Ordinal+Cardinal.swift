@@ -1,4 +1,3 @@
-public import Addition
 public import Cardinal
 public import Carrier
 
@@ -79,13 +78,8 @@ public func >= <C: Carrier.`Protocol`<Cardinal>, O: Ordinal.`Protocol`>(
 public func + <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
     lhs: O,
     rhs: C
-) -> O where O.Domain == C.Domain {
-    let result = Addition.Advancement.reporting(
-        lhs.ordinal.rawValue,
-        by: rhs.cardinal.rawValue
-    )
-    precondition(!result.overflow, "Ordinal overflow in advancement")
-    return O(Ordinal(result.value))
+) throws(Ordinal.Error) -> O where O.Domain == C.Domain {
+    try lhs.advance.exact(by: O.Count(rhs.cardinal))
 }
 
 @inlinable
@@ -93,8 +87,8 @@ public func + <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
 public func + <C: Carrier.`Protocol`<Cardinal>, O: Ordinal.`Protocol`>(
     lhs: C,
     rhs: O
-) -> O where C.Domain == O.Domain {
-    rhs + lhs
+) throws(Ordinal.Error) -> O where C.Domain == O.Domain {
+    try rhs + lhs
 }
 
 @inlinable
@@ -102,8 +96,8 @@ public func + <C: Carrier.`Protocol`<Cardinal>, O: Ordinal.`Protocol`>(
 public func += <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
     lhs: inout O,
     rhs: C
-) where O.Domain == C.Domain {
-    lhs = lhs + rhs
+) throws(Ordinal.Error) where O.Domain == C.Domain {
+    lhs = try lhs + rhs
 }
 
 @inlinable
@@ -111,6 +105,8 @@ public func += <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
 public func % <O: Ordinal.`Protocol`, C: Carrier.`Protocol`<Cardinal>>(
     lhs: O,
     rhs: C
-) -> O where O.Domain == C.Domain {
-    O(Ordinal(lhs.ordinal.rawValue % rhs.cardinal.rawValue))
+) throws(Ordinal.Error) -> O where O.Domain == C.Domain {
+    let divisor = rhs.cardinal.rawValue
+    guard divisor > 0 else { throw .zeroDivisor }
+    return O(Ordinal(lhs.ordinal.rawValue % divisor))
 }

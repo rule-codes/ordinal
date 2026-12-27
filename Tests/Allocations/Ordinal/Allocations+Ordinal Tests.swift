@@ -44,11 +44,11 @@
         @Test
         func `Ordinal.init(_:)`() {
             Self.record("Ordinal.init(_:)", expected: 0) {
-                Benchmark.consume(Ordinal(5 as UInt))
-                Benchmark.consume(Ordinal(5 as UInt32))
-                Benchmark.consume(Ordinal(Self.ordinalCardinal))
-                Benchmark.consume(Ordinal(Self.ordinalThree) as Ordinal)
                 do throws(Ordinal.Error) {
+                    Benchmark.consume(Ordinal(5 as UInt))
+                    Benchmark.consume(try Ordinal(5 as UInt32))
+                    Benchmark.consume(Ordinal(Self.ordinalCardinal))
+                    Benchmark.consume(Ordinal(Self.ordinalThree) as Ordinal)
                     Benchmark.consume(try Ordinal(Self.ordinalArray.count))
                     Benchmark.consume(try Ordinal(Self.ordinalDifference))
                 } catch {}
@@ -66,24 +66,30 @@
         @Test
         func `Atomic.advance(within:)`() {
             Self.record("Atomic.advance(within:)", expected: 0) {
-                Benchmark.consume(Self.ordinalAtomic.advance(within: Self.ordinalCardinal))
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalAtomic.advance(within: Self.ordinalCardinal))
+                } catch {}
             }
         }
 
         @Test
         func `Ordinal.Protocol.+(_:_:)`() {
             Self.record("Ordinal.`Protocol`.+(_:_:)", expected: 0) {
-                Benchmark.consume(Self.ordinalOne + Self.ordinalCardinal)
-                Benchmark.consume(Self.ordinalPositionOne + Self.ordinalCount)
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalOne + Self.ordinalCardinal)
+                    Benchmark.consume(try Self.ordinalPositionOne + Self.ordinalCount)
+                } catch {}
             }
         }
 
         @Test
         func `Ordinal.Protocol.+=(_:_:)`() {
             Self.record("Ordinal.`Protocol`.+=(_:_:)", expected: 0) {
-                var position = Self.ordinalPositionOne
-                position += Self.ordinalCount
-                Benchmark.consume(position)
+                do throws(Ordinal.Error) {
+                    var position = Self.ordinalPositionOne
+                    try position += Self.ordinalCount
+                    Benchmark.consume(position)
+                } catch {}
             }
         }
 
@@ -92,16 +98,16 @@
             Self.withOrdinalBuffer { pointer in
                 let constant = UnsafePointer(pointer)
                 Self.record("+(_:_:)", expected: 0) {
-                    Benchmark.consume(Self.ordinalOne + Self.ordinalNeverCount)
-                    Benchmark.consume(Self.ordinalNeverCount + Self.ordinalOne)
                     do throws(Ordinal.Error) {
+                        Benchmark.consume(try Self.ordinalOne + Self.ordinalNeverCount)
+                        Benchmark.consume(try Self.ordinalNeverCount + Self.ordinalOne)
                         Benchmark.consume(try Self.ordinalOne + Self.ordinalDifference)
                         Benchmark.consume(try Self.ordinalDifference + Self.ordinalOne)
+                        Benchmark.consume(pointer + Self.ordinalOffset)
+                        Benchmark.consume(Self.ordinalOffset + pointer)
+                        Benchmark.consume(constant + Self.ordinalOffset)
+                        Benchmark.consume(Self.ordinalOffset + constant)
                     } catch {}
-                    Benchmark.consume(pointer + Self.ordinalOffset)
-                    Benchmark.consume(Self.ordinalOffset + pointer)
-                    Benchmark.consume(constant + Self.ordinalOffset)
-                    Benchmark.consume(Self.ordinalOffset + constant)
                 }
             }
         }
@@ -128,12 +134,12 @@
         @Test
         func `+=(_:_:)`() {
             Self.record("+=(_:_:)", expected: 0) {
-                var position = Self.ordinalOne
-                position += Self.ordinalNeverCount
                 do throws(Ordinal.Error) {
+                    var position = Self.ordinalOne
+                    try position += Self.ordinalNeverCount
                     try position += Self.ordinalDifference
+                    Benchmark.consume(position)
                 } catch {}
-                Benchmark.consume(position)
             }
         }
 
@@ -265,7 +271,9 @@
         @Test
         func `Swift.UInt32.init(_:)`() {
             Self.record("Swift.UInt32.init(_:)", expected: 0) {
-                Benchmark.consume(UInt32(Self.ordinalPositionThree))
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try UInt32(Self.ordinalPositionThree))
+                } catch {}
             }
         }
 
@@ -284,27 +292,27 @@
         }
 
         @Test
-        func `Swift.Array.subscript(_:)`() {
-            Self.record("Swift.Array.subscript(_:)", expected: 0) {
-                Benchmark.consume(Self.ordinalArray[Self.ordinalPositionThree])
+        func `Swift.Array.subscript(unchecked:)`() {
+            Self.record("Swift.Array.subscript(unchecked:)", expected: 0) {
+                Benchmark.consume(Self.ordinalArray[unchecked: Self.ordinalPositionThree])
             }
         }
 
         @Test
-        func `Swift.ContiguousArray.subscript(_:)`() {
+        func `Swift.ContiguousArray.subscript(unchecked:)`() {
             var array = Self.ordinalContiguous
-            Self.record("Swift.ContiguousArray.subscript(_:)", expected: 0) {
-                array[Self.ordinalPositionOne] = array[Self.ordinalPositionThree]
-                Benchmark.consume(array[Self.ordinalPositionOne])
+            Self.record("Swift.ContiguousArray.subscript(unchecked:)", expected: 0) {
+                array[unchecked: Self.ordinalPositionOne] = array[unchecked: Self.ordinalPositionThree]
+                Benchmark.consume(array[unchecked: Self.ordinalPositionOne])
             }
         }
 
         @Test
-        func `Swift.InlineArray.subscript(_:)`() {
+        func `Swift.InlineArray.subscript(unchecked:)`() {
             var array = Self.ordinalInline
-            Self.record("Swift.InlineArray.subscript(_:)", expected: 0) {
-                array[Self.ordinalPositionOne] = array[Self.ordinalPositionThree]
-                Benchmark.consume(array[Self.ordinalPositionOne])
+            Self.record("Swift.InlineArray.subscript(unchecked:)", expected: 0) {
+                array[unchecked: Self.ordinalPositionOne] = array[unchecked: Self.ordinalPositionThree]
+                Benchmark.consume(array[unchecked: Self.ordinalPositionOne])
             }
         }
 
@@ -313,8 +321,10 @@
             var array = Self.ordinalArray
             array.reserveCapacity(8)
             Self.record("Swift.MutableCollection.swapAt(_:_:)", expected: 0) {
-                array.swapAt(Self.ordinalPositionOne, Self.ordinalPositionThree)
-                Benchmark.consume(array.count)
+                do throws(Ordinal.Error) {
+                    try array.swapAt(Self.ordinalPositionOne, Self.ordinalPositionThree)
+                    Benchmark.consume(array.count)
+                } catch {}
             }
         }
 
@@ -323,9 +333,11 @@
             var array = Self.ordinalArray
             array.reserveCapacity(8)
             Self.record("Swift.RangeReplaceableCollection.insert(_:at:)", expected: 0) {
-                array.insert(50, at: Self.ordinalPositionOne)
-                array.removeLast()
-                Benchmark.consume(array.count)
+                do throws(Ordinal.Error) {
+                    try array.insert(50, at: Self.ordinalPositionOne)
+                    array.removeLast()
+                    Benchmark.consume(array.count)
+                } catch {}
             }
         }
 
@@ -334,15 +346,26 @@
             var array = Self.ordinalArray
             array.reserveCapacity(8)
             Self.record("Swift.RangeReplaceableCollection.remove(at:)", expected: 0) {
-                Benchmark.consume(array.remove(at: Self.ordinalPositionOne))
-                array.append(20)
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try array.remove(at: Self.ordinalPositionOne))
+                    array.append(20)
+                } catch {}
             }
         }
 
         @Test
         func `Swift.Range.init(start:count:)`() {
             Self.record("Swift.Range.init(start:count:)", expected: 0) {
-                Benchmark.consume(Range(start: Self.ordinalPositionOne, count: Self.ordinalCount))
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Range(start: Self.ordinalPositionOne, count: Self.ordinalCount))
+                } catch {}
+            }
+        }
+
+        @Test
+        func `Swift.Range.init(start:clamping:)`() {
+            Self.record("Swift.Range.init(start:clamping:)", expected: 0) {
+                Benchmark.consume(Range(start: Self.ordinalPositionOne, clamping: Self.ordinalCount))
             }
         }
 
@@ -351,9 +374,11 @@
             Self.withOrdinalBuffer { pointer in
                 let buffer = UnsafeMutableBufferPointer(start: pointer, count: 4)
                 Self.record("Swift.OutputSpan.swapAt(_:_:)", expected: 0) {
-                    var span = OutputSpan(buffer: buffer, initializedCount: 4)
-                    span.swapAt(Self.ordinalPositionOne, Self.ordinalPositionThree)
-                    Benchmark.consume(span.finalize(for: buffer))
+                    do throws(Ordinal.Error) {
+                        var span = OutputSpan(buffer: buffer, initializedCount: 4)
+                        try span.swapAt(Self.ordinalPositionOne, Self.ordinalPositionThree)
+                        Benchmark.consume(span.finalize(for: buffer))
+                    } catch {}
                 }
             }
         }
@@ -363,8 +388,10 @@
             Self.withOrdinalBuffer { pointer in
                 let constant = UnsafePointer(pointer)
                 Self.record("Swift.Span.init(_unsafeStart:count:)", expected: 0) {
-                    let span = Span(_unsafeStart: constant, count: Self.ordinalCount)
-                    Benchmark.consume(span.count)
+                    do throws(Ordinal.Error) {
+                        let span = try Span(_unsafeStart: constant, count: Self.ordinalCount)
+                        Benchmark.consume(span.count)
+                    } catch {}
                 }
             }
         }
@@ -373,8 +400,10 @@
         func `Swift.MutableSpan.init(_unsafeStart:count:)`() {
             Self.withOrdinalBuffer { pointer in
                 Self.record("Swift.MutableSpan.init(_unsafeStart:count:)", expected: 0) {
-                    let span = MutableSpan(_unsafeStart: pointer, count: Self.ordinalCount)
-                    Benchmark.consume(span.count)
+                    do throws(Ordinal.Error) {
+                        let span = try MutableSpan(_unsafeStart: pointer, count: Self.ordinalCount)
+                        Benchmark.consume(span.count)
+                    } catch {}
                 }
             }
         }
@@ -384,7 +413,9 @@
             Self.withOrdinalBuffer { pointer in
                 let constant = UnsafePointer(pointer)
                 Self.record("Swift.UnsafeBufferPointer.init(start:count:)", expected: 0) {
-                    Benchmark.consume(UnsafeBufferPointer(start: constant, count: Self.ordinalCount))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try UnsafeBufferPointer(start: constant, count: Self.ordinalCount))
+                    } catch {}
                 }
             }
         }
@@ -403,7 +434,9 @@
         func `Swift.UnsafeMutableBufferPointer.init(start:count:)`() {
             Self.withOrdinalBuffer { pointer in
                 Self.record("Swift.UnsafeMutableBufferPointer.init(start:count:)", expected: 0) {
-                    Benchmark.consume(UnsafeMutableBufferPointer(start: pointer, count: Self.ordinalCount))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try UnsafeMutableBufferPointer(start: pointer, count: Self.ordinalCount))
+                    } catch {}
                 }
             }
         }
@@ -464,7 +497,9 @@
             Self.withOrdinalBuffer { pointer in
                 let target = pointer + Position.Offset(exactly: 2)
                 Self.record("Property::Property.initialize(from:count:)", expected: 0) {
-                    target.move.initialize(from: pointer, count: Self.ordinalCount)
+                    do throws(Ordinal.Error) {
+                        try target.move.initialize(from: pointer, count: Self.ordinalCount)
+                    } catch {}
                 }
             }
         }
@@ -474,7 +509,9 @@
             Self.withOrdinalBuffer { pointer in
                 let target = pointer + Position.Offset(exactly: 2)
                 Self.record("Property::Property.update(from:count:)", expected: 0) {
-                    target.move.update(from: pointer, count: Self.ordinalCount)
+                    do throws(Ordinal.Error) {
+                        try target.move.update(from: pointer, count: Self.ordinalCount)
+                    } catch {}
                 }
             }
         }
@@ -482,9 +519,11 @@
         @Test
         func `Swift.UnsafeMutablePointer.allocate(capacity:)`() {
             Self.record("Swift.UnsafeMutablePointer.allocate(capacity:)", expected: 1) {
-                let pointer = UnsafeMutablePointer<Int>.allocate(capacity: Self.ordinalCount)
-                Benchmark.consume(pointer)
-                pointer.deallocate()
+                do throws(Ordinal.Error) {
+                    let pointer = try UnsafeMutablePointer<Int>.allocate(capacity: Self.ordinalCount)
+                    Benchmark.consume(pointer)
+                    pointer.deallocate()
+                } catch {}
             }
         }
 
@@ -492,7 +531,9 @@
         func `Swift.UnsafeMutablePointer.initialize(repeating:count:)`() {
             Self.withOrdinalBuffer { pointer in
                 Self.record("Swift.UnsafeMutablePointer.initialize(repeating:count:)", expected: 0) {
-                    pointer.initialize(repeating: 7, count: Self.ordinalCount)
+                    do throws(Ordinal.Error) {
+                        try pointer.initialize(repeating: 7, count: Self.ordinalCount)
+                    } catch {}
                 }
             }
         }
@@ -502,7 +543,9 @@
             Self.withOrdinalBuffer { pointer in
                 let source = UnsafePointer(pointer + Position.Offset(exactly: 2))
                 Self.record("Swift.UnsafeMutablePointer.initialize(from:count:)", expected: 0) {
-                    pointer.initialize(from: source, count: Self.ordinalCount)
+                    do throws(Ordinal.Error) {
+                        try pointer.initialize(from: source, count: Self.ordinalCount)
+                    } catch {}
                 }
             }
         }
@@ -511,7 +554,9 @@
         func `Swift.UnsafeMutablePointer.update(repeating:count:)`() {
             Self.withOrdinalBuffer { pointer in
                 Self.record("Swift.UnsafeMutablePointer.update(repeating:count:)", expected: 0) {
-                    pointer.update(repeating: 7, count: Self.ordinalCount)
+                    do throws(Ordinal.Error) {
+                        try pointer.update(repeating: 7, count: Self.ordinalCount)
+                    } catch {}
                 }
             }
         }
@@ -520,7 +565,9 @@
         func `Swift.UnsafeMutablePointer.deinitialize(count:)`() {
             Self.withOrdinalBuffer { pointer in
                 Self.record("Swift.UnsafeMutablePointer.deinitialize(count:)", expected: 0) {
-                    Benchmark.consume(pointer.deinitialize(count: Self.ordinalCount))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try pointer.deinitialize(count: Self.ordinalCount))
+                    } catch {}
                 }
             }
         }
@@ -530,7 +577,9 @@
             Self.withOrdinalBuffer { pointer in
                 let raw = UnsafeRawPointer(pointer)
                 Self.record("Swift.UnsafeRawPointer.advanced(by:)", expected: 0) {
-                    Benchmark.consume(raw.advanced(by: Self.ordinalPositionThree))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try raw.advanced(by: Self.ordinalPositionThree))
+                    } catch {}
                 }
             }
         }
@@ -540,7 +589,9 @@
             Self.withOrdinalBuffer { pointer in
                 let raw = UnsafeRawPointer(pointer)
                 Self.record("Swift.UnsafeRawPointer.load(fromByteOffset:as:)", expected: 0) {
-                    Benchmark.consume(raw.load(fromByteOffset: Self.ordinalPositionThree, as: UInt8.self))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try raw.load(fromByteOffset: Self.ordinalPositionThree, as: UInt8.self))
+                    } catch {}
                 }
             }
         }
@@ -550,7 +601,9 @@
             Self.withOrdinalBuffer { pointer in
                 let raw = UnsafeMutableRawPointer(pointer)
                 Self.record("Swift.UnsafeMutableRawPointer.advanced(by:)", expected: 0) {
-                    Benchmark.consume(raw.advanced(by: Self.ordinalPositionThree))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try raw.advanced(by: Self.ordinalPositionThree))
+                    } catch {}
                 }
             }
         }
@@ -560,7 +613,9 @@
             Self.withOrdinalBuffer { pointer in
                 let raw = UnsafeMutableRawPointer(pointer)
                 Self.record("Swift.UnsafeMutableRawPointer.load(fromByteOffset:as:)", expected: 0) {
-                    Benchmark.consume(raw.load(fromByteOffset: Self.ordinalPositionThree, as: UInt8.self))
+                    do throws(Ordinal.Error) {
+                        Benchmark.consume(try raw.load(fromByteOffset: Self.ordinalPositionThree, as: UInt8.self))
+                    } catch {}
                 }
             }
         }
@@ -570,7 +625,9 @@
             Self.withOrdinalBuffer { pointer in
                 let raw = UnsafeMutableRawPointer(pointer)
                 Self.record("Swift.UnsafeMutableRawPointer.storeBytes(of:toByteOffset:as:)", expected: 0) {
-                    raw.storeBytes(of: 9 as UInt8, toByteOffset: Self.ordinalPositionThree, as: UInt8.self)
+                    do throws(Ordinal.Error) {
+                        try raw.storeBytes(of: 9 as UInt8, toByteOffset: Self.ordinalPositionThree, as: UInt8.self)
+                    } catch {}
                 }
             }
         }

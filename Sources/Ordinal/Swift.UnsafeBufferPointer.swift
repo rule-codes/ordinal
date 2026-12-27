@@ -8,10 +8,8 @@ extension Swift.UnsafeBufferPointer where Element: ~Copyable {
     public init(
         start: UnsafePointer<Element>?,
         count: Tagged<Element, Ordinal>.Count
-    ) {
-        guard let length = Int(exactly: count.underlying) else {
-            preconditionFailure("Buffer count is not representable as Int")
-        }
+    ) throws(Ordinal.Error) {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
         unsafe self.init(start: start, count: length)
     }
 }
@@ -19,6 +17,7 @@ extension Swift.UnsafeBufferPointer where Element: ~Copyable {
 extension Swift.UnsafeBufferPointer {
 
     @inlinable
+    @unsafe
     public subscript(
         _ index: Tagged<Element, Ordinal>
     ) -> Element {

@@ -53,84 +53,63 @@ extension `Storage direction Tests` {
         }
 
         @Test
-        func `raw pointer advancement cannot reverse direction`() async {
-            await #expect(processExitsWith: .failure) {
-                let values: [UInt8] = [10, 20]
-                values.withUnsafeBytes { buffer in
-                    let second = unsafe buffer.baseAddress!.advanced(by: 1)
-                    let result = unsafe second.advanced(by: Ordinal(UInt.max))
-                    precondition(unsafe second.distance(to: result) == -1)
+        func `raw pointers refuse a byte offset that is not an Int`() {
+            let values: [UInt8] = [10, 20]
+            values.withUnsafeBytes { buffer in
+                let second = unsafe buffer.baseAddress!.advanced(by: 1)
+                unsafe #expect(throws: Ordinal.Error.overflow) { try unsafe second.advanced(by: Ordinal(UInt.max)) }
+                #expect(throws: Ordinal.Error.overflow) {
+                    try unsafe second.load(fromByteOffset: Ordinal(UInt.max), as: UInt8.self)
                 }
             }
         }
 
         @Test
-        func `mutable raw pointer advancement cannot reverse direction`() async {
-            await #expect(processExitsWith: .failure) {
-                var values: [UInt8] = [10, 20]
-                values.withUnsafeMutableBytes { buffer in
-                    let second = unsafe buffer.baseAddress!.advanced(by: 1)
-                    let result = unsafe second.advanced(by: Ordinal(UInt.max))
-                    precondition(unsafe second.distance(to: result) == -1)
+        func `mutable raw pointers refuse a byte offset that is not an Int`() {
+            var values: [UInt8] = [10, 20]
+            values.withUnsafeMutableBytes { buffer in
+                let second = unsafe buffer.baseAddress!.advanced(by: 1)
+                unsafe #expect(throws: Ordinal.Error.overflow) { try unsafe second.advanced(by: Ordinal(UInt.max)) }
+                #expect(throws: Ordinal.Error.overflow) {
+                    try unsafe second.load(fromByteOffset: Ordinal(UInt.max), as: UInt8.self)
+                }
+                #expect(throws: Ordinal.Error.overflow) {
+                    try unsafe second.storeBytes(of: UInt8(99), toByteOffset: Ordinal(UInt.max), as: UInt8.self)
                 }
             }
+            #expect(values == [10, 20])
+        }
+
+        @Test(arguments: [2 as UInt, UInt(Int.max) + 1, UInt.max])
+        func `collections refuse a position outside their indices and stay as they were`(raw: UInt) {
+            let outside = Ordinal(raw)
+            var values = SignedIndices()
+            #expect(throws: Ordinal.Error.outOfBounds(outside)) { try values.swapAt(outside, Ordinal.zero) }
+            #expect(throws: Ordinal.Error.outOfBounds(outside)) { try values.swapAt(Ordinal.zero, outside) }
+            #expect(throws: Ordinal.Error.outOfBounds(outside)) { try values.remove(at: outside) }
+            #expect(throws: Ordinal.Error.outOfBounds(outside)) { try values.insert(99, at: outside) }
+            #expect(values.values == [10, 20])
         }
 
         @Test
-        func `raw byte loads cannot read backwards`() async {
-            await #expect(processExitsWith: .failure) {
-                let values: [UInt8] = [10, 20]
-                values.withUnsafeBytes { buffer in
-                    let second = unsafe buffer.baseAddress!.advanced(by: 1)
-                    precondition(unsafe second.load(fromByteOffset: Ordinal(UInt.max), as: UInt8.self) == 10)
-                }
-            }
-        }
-
-        @Test
-        func `mutable raw byte loads cannot read backwards`() async {
-            await #expect(processExitsWith: .failure) {
-                var values: [UInt8] = [10, 20]
-                values.withUnsafeMutableBytes { buffer in
-                    let second = unsafe buffer.baseAddress!.advanced(by: 1)
-                    precondition(unsafe second.load(fromByteOffset: Ordinal(UInt.max), as: UInt8.self) == 10)
-                }
-            }
-        }
-
-        @Test
-        func `raw byte stores cannot write backwards`() async {
-            await #expect(processExitsWith: .failure) {
-                var values: [UInt8] = [10, 20]
-                values.withUnsafeMutableBytes { buffer in
-                    let second = unsafe buffer.baseAddress!.advanced(by: 1)
-                    unsafe second.storeBytes(of: UInt8(99), toByteOffset: Ordinal(UInt.max), as: UInt8.self)
-                }
-            }
-        }
-
-        @Test
-        func `collection swaps cannot reinterpret a positive position`() async {
-            await #expect(processExitsWith: .failure) {
-                var values = SignedIndices()
-                values.swapAt(Ordinal(UInt.max), Ordinal.zero)
-            }
-        }
-
-        @Test
-        func `collection removal cannot reinterpret a positive position`() async {
-            await #expect(processExitsWith: .failure) {
-                var values = SignedIndices()
-                _ = values.remove(at: Ordinal(UInt.max))
-            }
-        }
-
-        @Test
-        func `collection insertion cannot reinterpret a positive position`() async {
-            await #expect(processExitsWith: .failure) {
-                var values = SignedIndices()
-                values.insert(99, at: Ordinal(UInt.max))
-            }
+        func `a slice refuses a position before its first index and at its end`() throws(Ordinal.Error) {
+            var slice = [10, 20, 30, 40][1..<3]
+            #expect(throws: Ordinal.Error.outOfBounds(.zero)) { try slice.swapAt(Ordinal.zero, Ordinal(1)) }
+            #expect(throws: Ordinal.Error.outOfBounds(.zero)) { try slice.swapAt(Ordinal(1), Ordinal.zero) }
+            #expect(throws: Ordinal.Error.outOfBounds(3)) { try slice.swapAt(Ordinal(3), Ordinal(1)) }
+            #expect(throws: Ordinal.Error.outOfBounds(3)) { try slice.swapAt(Ordinal(1), Ordinal(3)) }
+            #expect(throws: Ordinal.Error.outOfBounds(.zero)) { try slice.remove(at: Ordinal.zero) }
+            #expect(throws: Ordinal.Error.outOfBounds(3)) { try slice.remove(at: Ordinal(3)) }
+            #expect(throws: Ordinal.Error.outOfBounds(.zero)) { try slice.insert(99, at: Ordinal.zero) }
+            #expect(throws: Ordinal.Error.outOfBounds(4)) { try slice.insert(99, at: Ordinal(4)) }
+            #expect(Array(slice) == [20, 30])
+            try slice.insert(99, at: Ordinal(3))
+            try slice.insert(98, at: Ordinal(1))
+            #expect(Array(slice) == [98, 20, 30, 99])
+            try slice.swapAt(Ordinal(4), Ordinal(1))
+            #expect(Array(slice) == [99, 20, 30, 98])
+            let first = try slice.remove(at: Ordinal(1))
+            #expect(first == 99)
         }
     }
 }

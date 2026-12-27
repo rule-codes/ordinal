@@ -16,22 +16,26 @@ extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
     }
 }
 
+extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
+
+    @_transparent
+    @unsafe
+    @usableFromInline
+    internal func pointer(at position: some Ordinal.`Protocol`) -> Self {
+        guard let distance = Int(exactly: position.ordinal) else {
+            preconditionFailure("Pointer position is not representable as Int")
+        }
+        return unsafe self.advanced(by: distance)
+    }
+}
+
 extension Swift.UnsafeMutablePointer {
 
     @inlinable
+    @unsafe
     public subscript(_ position: some Ordinal.`Protocol`) -> Pointee {
-        get {
-            guard let index = Int(exactly: position.ordinal) else {
-                preconditionFailure("Pointer position is not representable as Int")
-            }
-            return unsafe self[index]
-        }
-        nonmutating set {
-            guard let index = Int(exactly: position.ordinal) else {
-                preconditionFailure("Pointer position is not representable as Int")
-            }
-            unsafe self[index] = newValue
-        }
+        get { unsafe pointer(at: position).pointee }
+        nonmutating set { unsafe pointer(at: position).pointee = newValue }
     }
 }
 
@@ -82,24 +86,26 @@ public func - <Pointee: ~Copyable>(
 extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
 
     @inlinable @inline(always)
+    @unsafe
     public subscript(index: Tagged<Pointee, Ordinal>) -> Pointee {
         @_transparent
         unsafeAddress {
-            unsafe UnsafePointer(self + Tagged<Pointee, Ordinal>.Offset(fromZero: index))
+            unsafe UnsafePointer(pointer(at: index))
         }
         @_transparent
         nonmutating unsafeMutableAddress {
-            unsafe self + Tagged<Pointee, Ordinal>.Offset(fromZero: index)
+            unsafe pointer(at: index)
         }
     }
 
     @inlinable
+    @unsafe
     public func swap(
         _ i: Tagged<Pointee, Ordinal>,
         _ j: Tagged<Pointee, Ordinal>
     ) {
-        let ptrI = unsafe self + Tagged<Pointee, Ordinal>.Offset(fromZero: i)
-        let ptrJ = unsafe self + Tagged<Pointee, Ordinal>.Offset(fromZero: j)
+        let ptrI = unsafe pointer(at: i)
+        let ptrJ = unsafe pointer(at: j)
         guard unsafe ptrI != ptrJ else { return }
         let temporary = unsafe ptrI.move()
         unsafe ptrI.initialize(to: ptrJ.move())
@@ -113,18 +119,22 @@ extension Swift.UnsafeMutablePointer {
     @unsafe
     public static func allocate(
         capacity: Tagged<Pointee, Ordinal>.Count
-    ) -> UnsafeMutablePointer {
-        Self.allocate(capacity: Int(capacity.underlying.rawValue))
+    ) throws(Ordinal.Error) -> UnsafeMutablePointer {
+        guard let length = Int(exactly: capacity.underlying) else { throw .overflow }
+        guard !length.multipliedReportingOverflow(by: MemoryLayout<Pointee>.stride).overflow else { throw .overflow }
+        return Self.allocate(capacity: length)
     }
 
     @inlinable
+    @unsafe
     public func initialize(
         repeating repeatedValue: Pointee,
         count: Tagged<Pointee, Ordinal>.Count
-    ) {
+    ) throws(Ordinal.Error) {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
         unsafe self.initialize(
             repeating: repeatedValue,
-            count: Int(count.underlying.rawValue)
+            count: length
         )
     }
 
@@ -133,21 +143,24 @@ extension Swift.UnsafeMutablePointer {
     public func initialize(
         from source: UnsafePointer<Pointee>,
         count: Tagged<Pointee, Ordinal>.Count
-    ) {
+    ) throws(Ordinal.Error) {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
         unsafe self.initialize(
             from: source,
-            count: Int(count.underlying.rawValue)
+            count: length
         )
     }
 
     @inlinable
+    @unsafe
     public func update(
         repeating repeatedValue: Pointee,
         count: Tagged<Pointee, Ordinal>.Count
-    ) {
+    ) throws(Ordinal.Error) {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
         unsafe self.update(
             repeating: repeatedValue,
-            count: Int(count.underlying.rawValue)
+            count: length
         )
     }
 }
@@ -159,7 +172,8 @@ extension Swift.UnsafeMutablePointer where Pointee: ~Copyable {
     @unsafe
     public func deinitialize(
         count: Tagged<Pointee, Ordinal>.Count
-    ) -> UnsafeMutableRawPointer {
-        unsafe self.deinitialize(count: Int(count.underlying.rawValue))
+    ) throws(Ordinal.Error) -> UnsafeMutableRawPointer {
+        guard let length = Int(exactly: count.underlying) else { throw .overflow }
+        return unsafe self.deinitialize(count: length)
     }
 }
