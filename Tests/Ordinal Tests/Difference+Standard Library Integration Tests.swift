@@ -44,18 +44,18 @@ extension `Difference Tests`.`Standard Library Integration`.Integration {
     }
 
     @Test
-    func `random access collection index by typed offset`() {
+    func `random access collection index by typed offset`() throws {
         let array = [10, 20, 30, 40, 50]
         let offset: Tagged<Element, Ordinal>.Offset = 2
-        let index = array.index(array.startIndex, offsetBy: offset)
+        let index = array.index(array.startIndex, offsetBy: try Int(offset))
         #expect(array[index] == 30)
     }
 
     @Test
-    func `random access collection index by zero offset`() {
+    func `random access collection index by zero offset`() throws {
         let array = [10, 20, 30]
         let offset: Tagged<Element, Ordinal>.Offset = .zero
-        let index = array.index(array.startIndex, offsetBy: offset)
+        let index = array.index(array.startIndex, offsetBy: try Int(offset))
         #expect(index == array.startIndex)
     }
 

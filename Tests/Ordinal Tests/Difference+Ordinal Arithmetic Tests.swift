@@ -49,10 +49,10 @@ extension `Difference Tests`.Carrier.Unit {
     }
 
     @Test
-    func `tagged vector carrier arithmetic preserves the domain`() {
-        var result = offset(5) + offset(3)
+    func `tagged vector carrier arithmetic preserves the domain`() throws {
+        var result = try offset(5) + offset(3)
         #expect(Int(exactly: result.underlying) == 8)
-        result -= offset(2)
+        try result -= offset(2)
         #expect(Int(exactly: result.underlying) == 6)
         #expect(Int(exactly: (-result).underlying) == -6)
     }
@@ -156,29 +156,29 @@ extension `Difference Tests`.Carrier.`Edge Case` {
 extension `Difference Tests`.Carrier.Integration {
 
     @Test
-    func `collection indexing accepts vector carriers`() {
+    func `collection indexing accepts vector carriers`() throws {
         let values = [10, 20, 30, 40]
-        let index = values.index(values.startIndex, offsetBy: offset(2))
+        let index = values.index(values.startIndex, offsetBy: try Int(offset(2)))
         #expect(values[index] == 30)
     }
 
     @Test
-    func `limited collection indexing accepts vector carriers`() {
+    func `limited collection indexing accepts vector carriers`() throws {
         let values = [10, 20, 30, 40]
         let limit = values.index(values.startIndex, offsetBy: 2)
-        #expect(values.index(values.startIndex, offsetBy: offset(3), limitedBy: limit) == nil)
+        #expect(values.index(values.startIndex, offsetBy: try Int(offset(3)), limitedBy: limit) == nil)
     }
 
     @Test
-    func `collection index mutation accepts vector carriers`() {
+    func `collection index mutation accepts vector carriers`() throws {
         let values = [10, 20, 30, 40]
         var index = values.startIndex
-        values.formIndex(&index, offsetBy: offset(3))
+        values.formIndex(&index, offsetBy: try Int(offset(3)))
         #expect(values[index] == 40)
     }
 
     @Test
-    func `raw pointer access accepts vector carriers`() {
+    func `raw pointer access accepts vector carriers`() throws {
         let stride = MemoryLayout<Int>.stride
         let pointer = UnsafeMutableRawPointer.allocate(
             byteCount: stride * 2,
@@ -186,8 +186,8 @@ extension `Difference Tests`.Carrier.Integration {
         )
         defer { unsafe pointer.deallocate() }
 
-        let second = offset(stride)
-        unsafe pointer.storeBytes(of: 10, toByteOffset: offset(0), as: Int.self)
+        let second = try Int(offset(stride))
+        unsafe pointer.storeBytes(of: 10, toByteOffset: try Int(offset(0)), as: Int.self)
         unsafe pointer.storeBytes(of: 20, toByteOffset: second, as: Int.self)
         #expect(unsafe pointer.load(fromByteOffset: second, as: Int.self) == 20)
 
