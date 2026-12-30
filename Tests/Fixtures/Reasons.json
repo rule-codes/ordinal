@@ -1,294 +1,294 @@
 [
   {
     "place": "Sources/Ordinal/Swift.Array.swift subscript precondition",
-    "digest": "0c180902f6b53e3b-c6c80a7e4f136107",
+    "digest": "0c180902f6b53e3b-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: a position above Int.max is past every array. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.Array.swift subscript index",
-    "digest": "c900eab4d93abcee-c6c80a7e4f136107",
+    "digest": "c900eab4d93abcee-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: the position must be below the count. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.ContiguousArray.swift subscript precondition",
-    "digest": "b7330f0e5d623355-c6c80a7e4f136107",
+    "digest": "b7330f0e5d623355-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: a position above Int.max is past every array. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.ContiguousArray.swift subscript index",
-    "digest": "ad5bde545e9994cc-c6c80a7e4f136107",
+    "digest": "ad5bde545e9994cc-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: the position must be below the count. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.ContiguousArray.swift subscript precondition",
-    "digest": "1bc120456be03bed-c6c80a7e4f136107",
+    "digest": "1bc120456be03bed-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: a position above Int.max is past every array. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.ContiguousArray.swift subscript index",
-    "digest": "acea48e8958f2450-c6c80a7e4f136107",
+    "digest": "acea48e8958f2450-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: the position must be below the count. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.InlineArray.swift subscript precondition",
-    "digest": "5d4b401714a6f88d-c6c80a7e4f136107",
+    "digest": "5d4b401714a6f88d-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: a position above Int.max is past every array. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.InlineArray.swift subscript index",
-    "digest": "72f9fd9f17defd75-c6c80a7e4f136107",
+    "digest": "72f9fd9f17defd75-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: the position must be below the count. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.InlineArray.swift subscript precondition",
-    "digest": "82d6624b4c6ec81a-c6c80a7e4f136107",
+    "digest": "82d6624b4c6ec81a-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: a position above Int.max is past every array. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.InlineArray.swift subscript index",
-    "digest": "43b5606f9371a79a-c6c80a7e4f136107",
+    "digest": "43b5606f9371a79a-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to subscript(unchecked:), named for it: the position must be below the count. A setter cannot throw. The exit test \"arrays stop at the position of their count\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeBufferPointer.swift subscript precondition",
-    "digest": "75c5cdc1c2e06e1f-11d897ad44cf42af",
+    "digest": "75c5cdc1c2e06e1f-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be an Int. A setter cannot throw. The exit test \"buffers stop at the first position that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeBufferPointer.swift subscript index",
-    "digest": "00d0d806cc136ddb-11d897ad44cf42af",
+    "digest": "00d0d806cc136ddb-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be below the count of the buffer. A setter cannot throw.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableBufferPointer.swift subscript precondition",
-    "digest": "1555050ceeb8c62f-11d897ad44cf42af",
+    "digest": "1555050ceeb8c62f-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be an Int. A setter cannot throw. The exit test \"buffers stop at the first position that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableBufferPointer.swift subscript index",
-    "digest": "f4449164e4c4afe9-11d897ad44cf42af",
+    "digest": "f4449164e4c4afe9-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be below the count of the buffer. A setter cannot throw.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableBufferPointer.swift subscript precondition",
-    "digest": "7d5a3112bc348c32-11d897ad44cf42af",
+    "digest": "7d5a3112bc348c32-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be an Int. A setter cannot throw. The exit test \"buffers stop at the first position that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableBufferPointer.swift subscript index",
-    "digest": "0b113d9f4ea4796c-11d897ad44cf42af",
+    "digest": "0b113d9f4ea4796c-8e90aea2084181d1",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe: the position must be below the count of the buffer. A setter cannot throw.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift pointer precondition",
-    "digest": "bfea8b791fc8583e-e9f3aa2129722bee",
+    "digest": "bfea8b791fc8583e-276e22aa933555d5",
     "claim": "precondition",
     "reason": "The condition belongs to pointer(at:), marked @unsafe: the position must be an Int, and the element must lie in the allocation. An address accessor and a setter use it and cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift subscript call",
-    "digest": "15fde8493c94f7b8-c6c80a7e4f136107",
+    "digest": "15fde8493c94f7b8-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift subscript call",
-    "digest": "174e3c8decf4abf1-c6c80a7e4f136107",
+    "digest": "174e3c8decf4abf1-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift subscript call",
-    "digest": "882ebaa06822c1b2-c6c80a7e4f136107",
+    "digest": "882ebaa06822c1b2-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift subscript call",
-    "digest": "0063d504eb0e6659-c6c80a7e4f136107",
+    "digest": "0063d504eb0e6659-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift swap call",
-    "digest": "d2b9e76bf2eb3bc8-c6c80a7e4f136107",
+    "digest": "d2b9e76bf2eb3bc8-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to swap(_:_:) of an unsafe pointer, marked @unsafe: both positions must lie in the allocation. It hands them unchanged to pointer(at:).",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift swap call",
-    "digest": "bafcd979151f94d1-c6c80a7e4f136107",
+    "digest": "bafcd979151f94d1-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to swap(_:_:) of an unsafe pointer, marked @unsafe: both positions must lie in the allocation. It hands them unchanged to pointer(at:).",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift pointer precondition",
-    "digest": "9d360fec1cf40e9c-cd2eaa0fdc6e7a93",
+    "digest": "9d360fec1cf40e9c-e2ae7bfbaad68b3a",
     "claim": "precondition",
     "reason": "The condition belongs to pointer(at:), marked @unsafe: the position must be an Int, and the element must lie in the allocation. An address accessor and a setter use it and cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift subscript call",
-    "digest": "e2cef34980282e26-c6c80a7e4f136107",
+    "digest": "e2cef34980282e26-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift subscript call",
-    "digest": "55d84443ed98a813-c6c80a7e4f136107",
+    "digest": "55d84443ed98a813-48c70a588071dadc",
     "claim": "precondition",
     "reason": "The condition belongs to this subscript of an unsafe pointer, marked @unsafe, which hands its position unchanged to pointer(at:). A setter and an address accessor cannot throw. The exit tests of \"Storage direction Tests\" hold it.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Property where Tag == Ordinal.Distance, Base is Ordinal.Protocol.swift unchecked precondition",
-    "digest": "62ab8d21bf7d49f8-44d8b53e1cae3967",
+    "digest": "62ab8d21bf7d49f8-27b8cde941667422",
     "claim": "precondition",
     "reason": "The condition belongs to unchecked(to:), named for it: the other position must not lie before this one. forward(to:) is the form that throws. An exit test holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Property.swift update precondition",
-    "digest": "3fcde576fc18a3dd-761e719e2f56496c",
+    "digest": "3fcde576fc18a3dd-cb717572d2bf1c11",
     "claim": "precondition",
     "reason": "The condition belongs to this function on unsafe pointers, marked @unsafe: the two regions must be allocated for the count and must not overlap. No pointer tells how far its allocation reaches, so the function cannot test it all.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.MutableCollection where Self.Index == Int.swift swapAt index",
-    "digest": "22bd28f4dc6e4316-c6c80a7e4f136107",
+    "digest": "22bd28f4dc6e4316-3c741ac072d125ce",
     "claim": "safe",
     "reason": "The two guards throw unless startIndex <= first, first < endIndex, startIndex <= second and second < endIndex, and MutableCollection.swapAt takes every pair of such indices.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.RangeReplaceableCollection where Self.Index == Int.swift insert index",
-    "digest": "e999afe923e15e4f-c6c80a7e4f136107",
+    "digest": "e999afe923e15e4f-3c741ac072d125ce",
     "claim": "safe",
     "reason": "The guard throws unless startIndex <= index and index <= endIndex, and RangeReplaceableCollection.insert(_:at:) takes every such index, endIndex included.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.RangeReplaceableCollection where Self.Index == Int.swift remove index",
-    "digest": "a7595ce71f8bca60-c6c80a7e4f136107",
+    "digest": "a7595ce71f8bca60-3c741ac072d125ce",
     "claim": "safe",
     "reason": "The guard throws unless startIndex <= index and index < endIndex, and RangeReplaceableCollection.remove(at:) takes every such index.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift + precondition",
-    "digest": "cd836a642436b6e3-206106675d751bfc",
+    "digest": "cd836a642436b6e3-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe: the offset must be an Int, as every offset within one allocation is. The exit test \"pointers stop at the first offset that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift + call",
-    "digest": "babedc35525fb19a-206106675d751bfc",
+    "digest": "babedc35525fb19a-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe. This order of the operands hands both unchanged to the other, whose condition it takes over: the offset must be an Int.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift - precondition",
-    "digest": "2dec955f04f9b9bf-206106675d751bfc",
+    "digest": "2dec955f04f9b9bf-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe: the offset must be an Int, as every offset within one allocation is. The exit test \"pointers stop at the first offset that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift allocate precondition",
-    "digest": "2b5cf17c6970431d-761e719e2f56496c",
+    "digest": "2b5cf17c6970431d-cb717572d2bf1c11",
     "claim": "safe",
     "reason": "Int(exactly:) of an unsigned count gives no negative length, and the guard on multipliedReportingOverflow(by: MemoryLayout<Pointee>.stride) throws where the size in bytes is no Int.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutablePointer.Move.swift initialize precondition",
-    "digest": "7df7adcb3b1e4fba-761e719e2f56496c",
+    "digest": "7df7adcb3b1e4fba-cb717572d2bf1c11",
     "claim": "precondition",
     "reason": "The condition belongs to this function on unsafe pointers, marked @unsafe: the two regions must be allocated for the count and must not overlap. No pointer tells how far its allocation reaches, so the function cannot test it all.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableRawPointer.swift load unseen",
-    "digest": "c0cb8adc1393834d-c6c80a7e4f136107",
+    "digest": "c0cb8adc1393834d-3c741ac072d125ce",
     "claim": "precondition",
     "reason": "The condition belongs to this function on an unsafe raw pointer, marked @unsafe: the bytes at the offset must lie in the allocation, be aligned for T and hold a T. A pointer tells none of these.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeMutableRawPointer.swift storeBytes unseen",
-    "digest": "20db8d312710a587-c6c80a7e4f136107",
+    "digest": "20db8d312710a587-3c741ac072d125ce",
     "claim": "precondition",
     "reason": "The condition belongs to this function on an unsafe raw pointer, marked @unsafe: the bytes at the offset must lie in the allocation, be aligned for T and hold a T. A pointer tells none of these.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift + precondition",
-    "digest": "c5fbf751814f311f-206106675d751bfc",
+    "digest": "c5fbf751814f311f-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe: the offset must be an Int, as every offset within one allocation is. The exit test \"pointers stop at the first offset that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift + call",
-    "digest": "163165c73d812a02-206106675d751bfc",
+    "digest": "163165c73d812a02-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe. This order of the operands hands both unchanged to the other, whose condition it takes over: the offset must be an Int.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafePointer.swift - precondition",
-    "digest": "f91a7e4b087b224e-206106675d751bfc",
+    "digest": "f91a7e4b087b224e-68908db9dcaef55f",
     "claim": "precondition",
     "reason": "The condition belongs to arithmetic on an unsafe pointer, marked @unsafe: the offset must be an Int, as every offset within one allocation is. The exit test \"pointers stop at the first offset that is not an Int\" holds the boundary.",
     "writer": 9899
   },
   {
     "place": "Sources/Ordinal/Swift.UnsafeRawPointer.swift load unseen",
-    "digest": "f069feb34aeef686-c6c80a7e4f136107",
+    "digest": "f069feb34aeef686-3c741ac072d125ce",
     "claim": "precondition",
     "reason": "The condition belongs to this function on an unsafe raw pointer, marked @unsafe: the bytes at the offset must lie in the allocation, be aligned for T and hold a T. A pointer tells none of these.",
     "writer": 9899
