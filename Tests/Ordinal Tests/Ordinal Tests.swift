@@ -18,7 +18,7 @@ extension `Ordinal Tests`.`Ordinals preserve unsigned positions through checked 
 
     @Suite struct `Ordinal displacement adapters preserve carrier wrappers and tagged domains` {}
 
-    @Suite(.serialized) struct `No ordinal arithmetic performance cases are defined` {}
+    @Suite struct `No ordinal arithmetic performance cases are defined` {}
 }
 
 extension `Ordinal Tests`.`Ordinals preserve unsigned positions through checked and saturating arithmetic`.`Ordinal construction arithmetic and conversions preserve positions and distances` {

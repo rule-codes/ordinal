@@ -16,7 +16,7 @@ extension `Ordinal Tests`.`Immutable pointers access elements at typed ordinal p
 
     @Suite struct `No UnsafePointer ordinal subscript integration cases are defined` {}
 
-    @Suite(.serialized) struct `No UnsafePointer ordinal subscript performance cases are defined` {}
+    @Suite struct `No UnsafePointer ordinal subscript performance cases are defined` {}
 }
 
 extension `Ordinal Tests`.`Immutable pointers access elements at typed ordinal positions`.`Immutable pointers preserve element access through bare and tagged ordinals` {

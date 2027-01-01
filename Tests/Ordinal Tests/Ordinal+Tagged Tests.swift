@@ -19,7 +19,7 @@ extension `Ordinal Tests`.`Tagged ordinals retain their position domain through 
 
     @Suite struct `Tagged ordinal conversions preserve exact values and explicit bit patterns` {}
 
-    @Suite(.serialized) struct `No tagged ordinal performance cases are defined` {}
+    @Suite struct `No tagged ordinal performance cases are defined` {}
 }
 
 extension `Ordinal Tests`.`Tagged ordinals retain their position domain through arithmetic and conversion`.`Tagged ordinal operations preserve positions counts and ranges` {

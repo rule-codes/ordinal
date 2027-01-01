@@ -72,7 +72,7 @@ extension `Storage limits Tests` {
         }
     }
 
-    @Suite(.serialized, .hang)
+    @Suite(.hang)
     struct `Unchecked positions stop before they reach storage` {
         @Test(
             arguments: ["array", "contiguous-get", "contiguous-set", "inline-get", "inline-set"],

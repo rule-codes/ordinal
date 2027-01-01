@@ -15,7 +15,7 @@ extension `Ordinal Tests`.`Contiguous arrays access elements at typed ordinal po
 
     @Suite struct `No ContiguousArray ordinal subscript integration cases are defined` {}
 
-    @Suite(.serialized) struct `No ContiguousArray ordinal subscript performance cases are defined` {}
+    @Suite struct `No ContiguousArray ordinal subscript performance cases are defined` {}
 }
 
 extension `Ordinal Tests`.`Contiguous arrays access elements at typed ordinal positions`.`Contiguous arrays preserve element access through bare and tagged ordinals` {

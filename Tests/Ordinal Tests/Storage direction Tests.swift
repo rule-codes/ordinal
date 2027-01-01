@@ -6,7 +6,7 @@ import Testing
 enum `Storage direction Tests` {}
 
 extension `Storage direction Tests` {
-    @Suite(.serialized, .hang)
+    @Suite(.hang)
     struct `Ordinal storage positions cannot reverse direction` {
         @Test
         func `plain pointer positions cannot read backwards`() async {
