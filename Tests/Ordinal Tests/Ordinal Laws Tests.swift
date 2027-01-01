@@ -3,6 +3,7 @@ import Carrier
 import Difference
 import Ordinal
 import Ordinal_Test_Support
+import Standard_Library_Extensions_Test_Support
 import Synchronization
 import Tagged
 import Testing
@@ -88,7 +89,7 @@ func `an atomic position advances within its capacity, wraps to zero and refuses
     }
 }
 
-@Test(.timeLimit(.minutes(1)))
+@Test(.hang)
 func `tasks that advance one atomic position each get a position of their own`() async throws {
     let cursor = Cursor()
     let taken = try await withThrowingTaskGroup(of: [Ordinal].self) { group in
@@ -102,7 +103,7 @@ func `tasks that advance one atomic position each get a position of their own`()
     #expect(cursor.position.load(ordering: .relaxed) == .zero)
 }
 
-@Test(.timeLimit(.minutes(1)))
+@Test(.hang)
 func `unchecked distance traps when the target is behind`() async {
     await #expect(processExitsWith: .failure) {
         _ = Ordinal(5 as UInt).distance.unchecked(to: Ordinal(4 as UInt))

@@ -1,11 +1,12 @@
 import Ordinal
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
 enum `Storage direction Tests` {}
 
 extension `Storage direction Tests` {
-    @Suite(.serialized, .timeLimit(.minutes(1)))
+    @Suite(.serialized, .hang)
     struct `Ordinal storage positions cannot reverse direction` {
         @Test
         func `plain pointer positions cannot read backwards`() async {

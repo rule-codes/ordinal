@@ -1,6 +1,7 @@
 import Cardinal
 import Difference
 import Ordinal
+import Standard_Library_Extensions_Test_Support
 import Tagged
 import Testing
 
@@ -71,7 +72,7 @@ extension `Storage limits Tests` {
         }
     }
 
-    @Suite(.serialized, .timeLimit(.minutes(1)))
+    @Suite(.serialized, .hang)
     struct `Unchecked positions stop before they reach storage` {
         @Test(
             arguments: ["array", "contiguous-get", "contiguous-set", "inline-get", "inline-set"],
