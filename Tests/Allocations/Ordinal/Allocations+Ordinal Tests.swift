@@ -132,6 +132,42 @@
         }
 
         @Test
+        func `a position plus a signed offset`() {
+            Self.record(
+                "+(_:_:) where D.Underlying == Difference, D: Carrier.`Protocol`, O.Domain == D.Domain, O: Ordinal.`Protocol`",
+                expected: 0
+            ) {
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalPositionThree + Self.ordinalOffset)
+                } catch {}
+            }
+        }
+
+        @Test
+        func `a signed offset plus a position`() {
+            Self.record(
+                "+(_:_:) where D.Domain == O.Domain, D.Underlying == Difference, D: Carrier.`Protocol`, O: Ordinal.`Protocol`",
+                expected: 0
+            ) {
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalOffset + Self.ordinalPositionThree)
+                } catch {}
+            }
+        }
+
+        @Test
+        func `a position minus a signed offset`() {
+            Self.record(
+                "-(_:_:) where D.Underlying == Difference, D: Carrier.`Protocol`, O.Domain == D.Domain, O: Ordinal.`Protocol`",
+                expected: 0
+            ) {
+                do throws(Ordinal.Error) {
+                    Benchmark.consume(try Self.ordinalPositionThree - Self.ordinalOffset)
+                } catch {}
+            }
+        }
+
+        @Test
         func `+=(_:_:)`() {
             Self.record("+=(_:_:)", expected: 0) {
                 do throws(Ordinal.Error) {
