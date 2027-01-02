@@ -46,6 +46,12 @@ extension `Ordinal Tests`.`Ordinals preserve unsigned positions through checked 
     }
 
     @Test
+    func `The largest ordinal is the last position an unsigned integer names`() {
+        #expect(Ordinal.max.rawValue == UInt.max)
+        #expect(throws: Ordinal.Error.overflow) { try Ordinal.max.successor.exact() }
+    }
+
+    @Test
     func `Saturating ordinal successor advances an interior position by one`() {
         let position: Ordinal = 5
         #expect(position.successor.saturating() == 6)

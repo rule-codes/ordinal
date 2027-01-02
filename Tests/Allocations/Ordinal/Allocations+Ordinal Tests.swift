@@ -9,12 +9,12 @@
 
         static let ordinalOne = Ordinal(1 as UInt)
         static let ordinalThree = Ordinal(3 as UInt)
-        static let ordinalCardinal = Cardinal(2 as UInt)
-        static let ordinalNeverCount = Tagged<Never, Cardinal>(Cardinal(2 as UInt))
+        static let ordinalCardinal = Cardinal(2)
+        static let ordinalNeverCount = Tagged<Never, Cardinal>(2)
         static let ordinalDifference = Difference(exactly: 1)
         static let ordinalPositionOne = Position(Ordinal(1 as UInt))
         static let ordinalPositionThree = Position(Ordinal(3 as UInt))
-        static let ordinalCount = Position.Count(Cardinal(2 as UInt))
+        static let ordinalCount = Position.Count(Cardinal(2))
         static let ordinalOffset = Position.Offset(exactly: 1)
         static let ordinalArray = [10, 20, 30, 40]
         static let ordinalContiguous: ContiguousArray<Int> = [10, 20, 30, 40]
@@ -196,6 +196,8 @@
                 Benchmark.consume(Position.Offset(Self.ordinalPositionThree))
                 Benchmark.consume(Position.Count(Self.ordinalPositionThree))
                 Benchmark.consume(Position(Self.ordinalThree))
+                Benchmark.consume(Position(Self.ordinalThree.rawValue))
+                do throws(Ordinal.Error) { Benchmark.consume(try Position(Self.ordinalArray.count)) } catch {}
             }
         }
 

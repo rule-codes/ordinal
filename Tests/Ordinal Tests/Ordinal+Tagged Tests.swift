@@ -203,6 +203,28 @@ extension `Ordinal Tests`.`Tagged ordinals retain their position domain through 
         #expect(value == 42)
     }
 
+    @Test(arguments: [0, 7, UInt.max])
+    func `An unsigned integer makes the position it names`(number: UInt) {
+        #expect(Tagged::Tagged<SlotPosition, Ordinal>(number).position == Ordinal(number))
+    }
+
+    @Test
+    func `An integer makes a position unless it is negative`() throws(Ordinal.Error) {
+        let number = 7
+        #expect(try Tagged::Tagged<SlotPosition, Ordinal>(number) == 7)
+        #expect(throws: Ordinal.Error.negativeSource(-1)) {
+            try Tagged::Tagged<SlotPosition, Ordinal>(-number + 6)
+        }
+    }
+
+    @Test
+    func `A literal still makes a position in every place that takes one`() {
+        let written: Tagged::Tagged<SlotPosition, Ordinal> = 3
+        let implied: Tagged::Tagged<SlotPosition, Ordinal> = .init(3)
+        #expect(Tagged::Tagged<SlotPosition, Ordinal>(3) == written)
+        #expect(implied == written)
+    }
+
     @Test
     func `Tagged ordinal bit pattern conversion preserves every unsigned bit`() {
         let slot = Tagged::Tagged<SlotPosition, Ordinal>(Ordinal(UInt.max))

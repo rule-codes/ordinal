@@ -21,6 +21,9 @@ extension Ordinal {
 
     @inlinable
     public static var zero: Self { Ordinal(UInt.zero) }
+
+    @inlinable
+    public static var max: Self { Ordinal(UInt.max) }
 }
 
 extension Ordinal {
